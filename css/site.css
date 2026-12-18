@@ -105,6 +105,7 @@ h3 { font-size: 32px; }
 .room { display: block; text-decoration: none; color: inherit; }
 .room-img { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: rgba(120,100,70,.06); }
 .room-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.room-img img.cut { object-fit: fill; inset: 0; margin: auto; width: 84%; height: auto; }
 .room-img.clay img { object-fit: contain; inset: 7%; width: 86%; height: 86%; }
 .room:hover .room-img img { transform: scale(1.05); }
 .room-name { display: block; font: 300 clamp(34px, 4vw, 52px)/1.1 var(--serif); margin-top: 18px; }
@@ -121,6 +122,8 @@ h3 { font-size: 32px; }
 .strip figure { flex: none; margin: 0; scroll-snap-align: start; cursor: zoom-in; }
 .strip img { height: min(52vh, 460px); width: auto; transition: transform .6s; }
 .strip figure:hover img { transform: translateY(-4px); }
+img.cut { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.strip figure:has(img.cut) { cursor: zoom-in; }
 figcaption { font-size: 13px; color: var(--soft); margin-top: 10px; max-width: 34ch; }
 figcaption b { font-weight: 400; color: var(--ink); }
 

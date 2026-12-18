@@ -5,14 +5,15 @@
 
   /* ---------- content ---------- */
   const W = 'assets/works/', S = 'assets/studio/';
-  // Paintings: Violetta's selection, 18 Dec 2026
+  // Paintings: Violetta's selection, 18 Dec 2026. Cut out along the paper edge: each colour JPEG has a
+  // matching -mask.png (alpha only) applied with CSS mask-image, so no mount, wall or frame shows.
   const paintings = [
-    ['catena-17-a.jpg', "A 30' Catena 17, A", 'Mineral pigments on handmade paper'],
-    ['catena-17-b.jpg', "A 30' Catena 17, B", 'Mineral pigments on handmade paper'],
-    ['catena-ty13.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-ty14.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-n1-a.jpg', "A 30' Catena, N.1, A", 'Mineral pigments on handmade paper'],
-    ['catena-n1-b.jpg', "A 30' Catena, N.1, B", 'Mineral pigments on handmade paper'],
+    ['cut-17-a.jpg', "A 30' Catena 17, A", 'Mineral pigments on handmade paper'],
+    ['cut-17-b.jpg', "A 30' Catena 17, B", 'Mineral pigments on handmade paper'],
+    ['cut-ty13.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
+    ['cut-ty14.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
+    ['cut-n1-a.jpg', "A 30' Catena, N.1, A", 'Mineral pigments on handmade paper'],
+    ['cut-n1-b.jpg', "A 30' Catena, N.1, B", 'Mineral pigments on handmade paper'],
   ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],
@@ -32,8 +33,9 @@
     ['2006', 'Autumn Salon Exhibition', 'Grand Palais, Paris'],
   ];
 
+  const maskOf = f => /^cut-/.test(f) ? f.replace(/\.jpg$/, '-mask.png') : '';
   const fig = ([f, t, m], dir) =>
-    `<figure data-src="${dir + esc(f)}" data-cap="${esc(t)}${m ? ' · ' + esc(m) : ''}"><img loading="lazy" src="${dir + esc(f)}" alt="${esc(t)}"><figcaption><b>${esc(t)}</b>${m ? '<br>' + esc(m) : ''}</figcaption></figure>`;
+    `<figure data-src="${dir + esc(f)}"${maskOf(f) ? ` data-mask="${dir + esc(maskOf(f))}"` : ''} data-cap="${esc(t)}${m ? ' · ' + esc(m) : ''}"><img loading="lazy" src="${dir + esc(f)}" alt="${esc(t)}"${maskOf(f) ? ` class="cut" style="-webkit-mask-image:url('${dir + esc(maskOf(f))}');mask-image:url('${dir + esc(maskOf(f))}')"` : ''}><figcaption><b>${esc(t)}</b>${m ? '<br>' + esc(m) : ''}</figcaption></figure>`;
   if ($('#paintingsStrip')) $('#paintingsStrip').innerHTML = paintings.map(w => fig(w, W)).join('');
   $('#process').innerHTML = process.map(([f, c]) => fig([f, c], S)).join('');
   $('#cv').innerHTML = cv.map(([y, t, p]) => `<li><span>${y}</span><div>${esc(t)}<em>${esc(p)}</em></div></li>`).join('');
@@ -43,7 +45,9 @@
   document.addEventListener('click', e => {
     const f = e.target.closest('.strip figure, .process figure');
     if (!f) return;
-    $('img', lb).src = f.dataset.src; $('p', lb).textContent = f.dataset.cap; lb.hidden = false;
+    const big = $('img', lb); big.src = f.dataset.src;
+    big.classList.toggle('cut', !!f.dataset.mask); const mk = f.dataset.mask ? `url('${f.dataset.mask}')` : 'none'; big.style.webkitMaskImage = mk; big.style.maskImage = mk;
+    $('p', lb).textContent = f.dataset.cap; lb.hidden = false;
   });
   lb.addEventListener('click', () => { lb.hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });

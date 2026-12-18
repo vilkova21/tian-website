@@ -44,7 +44,7 @@
     const shadow = document.createElement('canvas'); shadow.width = 256; shadow.height = 64;
     {
       const g = shadow.getContext('2d'), grd = g.createRadialGradient(128, 32, 4, 128, 32, 128);
-      grd.addColorStop(0, 'rgba(60,45,30,.30)'); grd.addColorStop(1, 'rgba(60,45,30,0)');
+      grd.addColorStop(0, 'rgba(60,45,30,.55)'); grd.addColorStop(1, 'rgba(60,45,30,0)');
       g.setTransform(1, 0, 0, .25, 0, 24); g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
     }
 
@@ -74,12 +74,25 @@
       const fa = frames[a] || frames.find(Boolean);
       if (!fa) return;
       const fb = frames[b];
-      const s = Math.min(canvas.width / fa.width, canvas.height / fa.height);
-      const w = fa.width * s, h = fa.height * s, x = (canvas.width - w) / 2, y = (canvas.height - h) / 2;
+      const s = Math.min(canvas.width / fa.width, canvas.height / fa.height) * .86;
+      const w = fa.width * s, h = fa.height * s, x = (canvas.width - w) / 2;
+      // hover: a slow bob plus a slight sway; the shadow stays on the ground and breathes with the height
+      const tm = performance.now() / 1000, bob = still ? 0 : Math.sin(tm * 1.1);   // -1 .. 1
+      const lift = h * (.10 + .035 * bob);
+      const ground = canvas.height * .93;
+      const y = ground - h * .95 - lift;
+      const k = 1 - (lift / h - .065) * 2.2;                  // higher = smaller, fainter shadow
+      ctx.globalAlpha = Math.max(.25, .55 * k);
+      const sw = w * .7 * k;
+      ctx.drawImage(shadow, (canvas.width - sw) / 2, ground - h * .05, sw, h * .1);
       ctx.globalAlpha = 1;
-      ctx.drawImage(shadow, x + w * .12, y + h * .89, w * .76, h * .1);
+      ctx.save();
+      ctx.translate(canvas.width / 2, y + h);
+      ctx.rotate(still ? 0 : Math.sin(tm * .7) * .012);
+      ctx.translate(-canvas.width / 2, -(y + h));
       ctx.drawImage(fa, x, y, w, h);
       if (fb && t > .02) { ctx.globalAlpha = t; ctx.drawImage(fb, x, y, w, h); ctx.globalAlpha = 1; }
+      ctx.restore();
     };
     const tick = () => {
       requestAnimationFrame(tick);

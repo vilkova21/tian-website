@@ -8,7 +8,7 @@
      slow drift in the last direction, like the cube on the home page. */
   const canvas = document.getElementById('peak');
   const stage = document.getElementById('peakStage');
-  const page = document.getElementById('works');
+  const page = document.getElementById('ceramics');
   if (canvas) {
     const N = 23, frames = new Array(N);
     let started = false;
@@ -42,8 +42,8 @@
       for (let p = 0; p < 4; p++) next();
     };
     setTimeout(loadAll, 1500);
-    addEventListener('hashchange', () => { if (location.hash === '#works') loadAll(); });
-    if (location.hash === '#works') loadAll();
+    addEventListener('hashchange', () => { if (location.hash === '#ceramics') loadAll(); });
+    if (location.hash === '#ceramics') loadAll();
 
     const ctx = canvas.getContext('2d');
     const size = () => {

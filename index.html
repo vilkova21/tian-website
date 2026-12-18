@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=3">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 </head>
@@ -48,6 +48,27 @@
     <div class="front">
       <div class="wrap">
         <h2>Works</h2>
+        <div class="rooms">
+          <a class="room" href="#paintings" data-go="paintings">
+            <span class="room-img"><img src="assets/works/catena-n1-a.jpg" alt="A 30' Catena, N.1 A: yellow handmade paper with a grid of turquoise characters"></span>
+            <span class="room-name">Paintings <span class="zh">画</span></span>
+            <span class="room-sub">A 30' Catena · Things</span>
+          </a>
+          <a class="room" href="#ceramics" data-go="ceramics">
+            <span class="room-img clay"><img src="assets/peak/cover.png" alt="Glazed stoneware peak"></span>
+            <span class="room-name">Ceramics <span class="zh">陶</span></span>
+            <span class="room-sub">Clay</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="paintings" data-title="Paintings">
+    <div class="front">
+      <div class="wrap">
+        <a class="crumb" href="#works" data-go="works">← Works</a>
+        <h2>Paintings</h2>
         <div class="series">
           <div class="series-head">
             <h3>A 30' Catena</h3>
@@ -62,6 +83,16 @@
           </div>
           <div class="strip" id="things"></div>
         </div>
+        <p class="note">Mock-up: titles, sizes and years for some Catena works still need confirming.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="ceramics" data-title="Ceramics">
+    <div class="front">
+      <div class="wrap">
+        <a class="crumb" href="#works" data-go="works">← Works</a>
+        <h2>Ceramics</h2>
         <div class="series">
           <div class="series-head">
             <h3>Clay <span class="zh">山</span></h3>
@@ -72,7 +103,7 @@
             <p class="hint">Move across the piece to turn it</p>
           </div>
         </div>
-        <p class="note">Mock-up: titles, sizes and years for some Catena works and the clay piece still need confirming.</p>
+        <p class="note">Mock-up: the title, size and year of the clay piece still need confirming.</p>
       </div>
     </div>
   </section>
@@ -129,9 +160,9 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""><p></p><button aria-label="Close">Close</button></div>
 
-<script src="js/site.js?v=4"></script>
+<script src="js/site.js?v=5"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/cube.js?v=6"></script>
-<script src="js/peak.js?v=2"></script>
+<script src="js/peak.js?v=3"></script>
 </body>
 </html>

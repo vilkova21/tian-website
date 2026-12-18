@@ -90,7 +90,8 @@
   const pages = Object.fromEntries($$('.page').map(p => [p.id, p]));
   const order = Object.keys(pages);
   let cur = null, busy = false;
-  const mark = id => $$('.dock a').forEach(a => a.classList.toggle('on', a.dataset.go === id));
+  const section = id => (id === 'paintings' || id === 'ceramics') ? 'works' : id;
+  const mark = id => $$('.dock a').forEach(a => a.classList.toggle('on', a.dataset.go === section(id)));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function show(id) {

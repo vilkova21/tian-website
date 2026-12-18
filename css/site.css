@@ -101,6 +101,16 @@ h3 { font-size: 32px; }
 .stage.used .hint { opacity: 0; }
 
 /* ---------- works ---------- */
+.rooms { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 36px; margin-top: 8px; }
+.room { display: block; text-decoration: none; color: inherit; }
+.room-img { display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: rgba(120,100,70,.06); }
+.room-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+.room-img.clay img { object-fit: contain; inset: 7%; width: 86%; height: 86%; }
+.room:hover .room-img img { transform: scale(1.05); }
+.room-name { display: block; font: 300 clamp(34px, 4vw, 52px)/1.1 var(--serif); margin-top: 18px; }
+.room-sub { display: block; font-size: 13px; color: var(--soft); margin-top: 4px; }
+.crumb { display: inline-block; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 18px; }
+.crumb:hover { color: var(--ink); }
 .series { margin-bottom: 72px; }
 .series-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 24px; align-items: baseline; margin-bottom: 24px; }
 .series-head p { margin: 0; max-width: 60ch; color: var(--soft); }
@@ -184,6 +194,7 @@ body.at-home .front a, body.at-home .front button { cursor: pointer; }
 @media (max-width: 820px) {
   .home { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "stage" "practice"; padding: 72px 20px 120px; }
   .stage { height: 62vh; }
+  .rooms { grid-template-columns: minmax(0,1fr); gap: 44px; }
   .series-head, .about { grid-template-columns: minmax(0,1fr); }
   .portrait { position: static; }
   .process { display: flex; flex-direction: column; gap: 32px; }

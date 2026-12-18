@@ -157,10 +157,17 @@ figcaption b { font-weight: 400; color: var(--ink); }
 
 /* ---------- lightbox ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(247,243,236,.97); display: grid; place-items: center; padding: 40px 24px 80px; }
-/* home: scrolling flies into the cube; the veil fades to paper before Works */
-.veil { position: fixed; inset: 0; background: var(--ground); opacity: 0; pointer-events: none; z-index: 6; }
-.page.fading { transition: opacity .7s ease; opacity: 0; z-index: 3; }
-.stage .hint, .intro, .practice { transition: none; }
+/* home: a click flies into the cube, then the next page slides in behind a wooden frame */
+.page.sliding { visibility: visible; z-index: 8; transform: translateX(calc(100% + 60px)); transition: transform .95s cubic-bezier(.6,0,.2,1); }
+.page.sliding.in { transform: none; }
+.page.sliding::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -56px; width: 56px; z-index: 9;
+  background: linear-gradient(90deg, #a77a45, #d6ad72 35%, #c99d62 60%, #9e7140), repeating-linear-gradient(0deg, rgba(90,60,30,.08) 0 3px, transparent 3px 9px);
+  background-blend-mode: multiply; box-shadow: -14px 0 34px rgba(60,40,20,.25);
+}
+body.at-home .front { cursor: zoom-in; }
+body.at-home .front a, body.at-home .front button { cursor: pointer; }
+.intro, .practice, .stage .hint { transition: none; }
 
 /* clay piece: photo turnaround, cursor-driven */
 .peak { position: relative; height: min(64vh, 560px); display: grid; place-items: center; }

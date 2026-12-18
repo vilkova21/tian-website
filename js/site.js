@@ -5,29 +5,8 @@
 
   /* ---------- content ---------- */
   const W = 'assets/works/', S = 'assets/studio/';
-  const catena = [
-    ['catena-n1-a.jpg', "A 30' Catena, N.1, A", 'Mineral pigments on handmade paper'],
-    ['catena-n1-b.jpg', "A 30' Catena, N.1, B", 'Mineral pigments on handmade paper'],
-    ['catena-ty10.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-17-a.jpg', "A 30' Catena 17, A", 'Mineral pigments on handmade paper'],
-    ['catena-17-b.jpg', "A 30' Catena 17, B", 'Mineral pigments on handmade paper'],
-    ['catena-ty20.jpg', "A 30' Catena", 'Mineral pigments on paper'],
-    ['catena-ty21.jpg', "A 30' Catena", 'Mineral pigments on paper'],
-    ['catena-ty23.jpg', "A 30' Catena", 'Mineral pigments on paper'],
-    ['catena-ty6.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-ty8.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-ty4.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-ty14.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-ty9.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['catena-n14.jpg', "A 30' Catena, N.14", 'Terracotta'],
-  ];
-  const things = [
-    ['things-triptych.jpg', 'Things', 'Oil and gold leaf on canvas, 2014'],
-    ['things-37.jpg', 'Things No.37', 'Oil and gold leaf on canvas, 40 × 30 cm, 2014'],
-    ['things-38.jpg', 'Things No.38', 'Oil and gold leaf on canvas, 40 × 30 cm, 2014'],
-    ['things-41.jpg', 'Things No.41', 'Oil and gold leaf on canvas, 60 × 81 cm, 2014'],
-    ['things-42.jpg', 'Things No.42', 'Oil and gold leaf on canvas, 60 × 81 cm, 2014'],
-  ];
+  // Paintings: emptied on 18 Dec 2026, waiting for the selection Violetta is sending
+  const paintings = [];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],
     ['drawing-garden.jpg', 'Drawing from life, Dumfries House'],
@@ -48,8 +27,7 @@
 
   const fig = ([f, t, m], dir) =>
     `<figure data-src="${dir + esc(f)}" data-cap="${esc(t)}${m ? ' · ' + esc(m) : ''}"><img loading="lazy" src="${dir + esc(f)}" alt="${esc(t)}"><figcaption><b>${esc(t)}</b>${m ? '<br>' + esc(m) : ''}</figcaption></figure>`;
-  $('#catena').innerHTML = catena.map(w => fig(w, W)).join('');
-  $('#things').innerHTML = things.map(w => fig(w, W)).join('');
+  if ($('#paintingsStrip')) $('#paintingsStrip').innerHTML = paintings.map(w => fig(w, W)).join('');
   $('#process').innerHTML = process.map(([f, c]) => fig([f, c], S)).join('');
   $('#cv').innerHTML = cv.map(([y, t, p]) => `<li><span>${y}</span><div>${esc(t)}<em>${esc(p)}</em></div></li>`).join('');
 

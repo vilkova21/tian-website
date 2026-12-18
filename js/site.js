@@ -9,11 +9,10 @@
   // matching -mask.png (alpha only) applied with CSS mask-image, so no mount, wall or frame shows.
   const paintings = [
     ['cut-17-a.jpg', "A 30' Catena 17, A", 'Mineral pigments on handmade paper'],
-    ['cut-17-b.jpg', "A 30' Catena 17, B", 'Mineral pigments on handmade paper'],
+    ['cut-ty7.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
+    ['cut-ty8.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
     ['cut-ty13.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
     ['cut-ty14.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['cut-n1-a.jpg', "A 30' Catena, N.1, A", 'Mineral pigments on handmade paper'],
-    ['cut-n1-b.jpg', "A 30' Catena, N.1, B", 'Mineral pigments on handmade paper'],
   ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],

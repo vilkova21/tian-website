@@ -1,8 +1,9 @@
 {
   /* The glazed stoneware peak, turned from Tian's hand-held photographs.
-     24 photos were cut out, lined up and evened out in exposure, then
+     23 photos shot from the same height were cut out, pinned at the tip,
+     scaled consistently and evened out in exposure, then
      in-between frames were generated from the motion between neighbours
-     (optical flow), giving 72 evenly spaced frames for one smooth turn.
+     (optical flow), giving 58 evenly spaced frames for one smooth turn.
      Each file holds the colour on the left and the cut-out mask on the right.
      Moving the cursor across it turns it that way; it then eases back to a
      slow drift in the last direction, like the cube on the home page. */
@@ -10,7 +11,7 @@
   const stage = document.getElementById('peakStage');
   const page = document.getElementById('works');
   if (canvas) {
-    const N = 72, frames = new Array(N);
+    const N = 58, frames = new Array(N);
     let started = false;
     const name = k => `assets/peak/p${String(k).padStart(3, '0')}.jpg`;
     const build = im => {
@@ -86,11 +87,11 @@
       const base = Math.floor(pos), t = pos - base;
       const [a, back] = pick(base);
       if (a < 0) return;
-      const fa = frames[a], fb = back === 0 ? frames[wrap(base + 1)] : null;
+      const fa = frames[a], fb = back === 0 && a !== N - 1 ? frames[wrap(base + 1)] : null;   // no blend across the loop join
       const s = Math.min(canvas.width / fa.width, canvas.height / fa.height);
       const w = fa.width * s, h = fa.height * s, x = (canvas.width - w) / 2, y = (canvas.height - h) / 2;
       ctx.globalAlpha = 1;
-      ctx.drawImage(shadow, x + w * .1, y + h * .9, w * .8, h * .09);
+      ctx.drawImage(shadow, x + w * .16, y + h * .815, w * .68, h * .08);
       ctx.drawImage(fa, x, y, w, h);
       if (fb && t > .05) { ctx.globalAlpha = t; ctx.drawImage(fb, x, y, w, h); ctx.globalAlpha = 1; }
     };

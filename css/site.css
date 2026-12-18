@@ -110,6 +110,8 @@ h3 { font-size: 32px; }
 .room:hover .room-img img { transform: scale(1.05); }
 .room-name { display: block; font: 300 clamp(34px, 4vw, 52px)/1.1 var(--serif); margin-top: 18px; }
 .room-sub { display: block; font-size: 13px; color: var(--soft); margin-top: 4px; }
+.eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--soft); margin: 0 0 10px; }
+h2.after-eyebrow { margin-top: 0; }
 .crumb { display: inline-block; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 18px; }
 .crumb:hover { color: var(--ink); }
 .series { margin-bottom: 72px; }

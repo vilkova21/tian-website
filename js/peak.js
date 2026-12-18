@@ -70,8 +70,8 @@
       const now = performance.now();
       if (lastX !== null && now - lastT < 120 && near(e)) {
         const dx = e.clientX - lastX;
-        vel += dx * (e.pointerType === 'touch' ? .0009 : .00045) * PER;
-        vel = Math.max(-.09 * PER, Math.min(.09 * PER, vel));
+        vel += dx * (e.pointerType === 'touch' ? .0004 : .0002) * PER;
+        vel = Math.max(-.035 * PER, Math.min(.035 * PER, vel));
         if (Math.abs(dx) > 1) { drift = Math.sign(dx); stage.classList.add('used'); }
       }
       lastX = e.clientX; lastT = now;
@@ -99,8 +99,8 @@
       if (document.hidden || !page || getComputedStyle(page).visibility === 'hidden') return;
       const r = stage.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
-      const idle = still ? 0 : .0022 * PER * drift;
-      vel += (idle - vel) * .025;
+      const idle = still ? 0 : .0008 * PER * drift;
+      vel += (idle - vel) * .018;
       pos += vel;
       draw();
     };

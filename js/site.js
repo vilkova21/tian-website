@@ -100,11 +100,23 @@
     window.dispatchEvent(new CustomEvent('pagechange', { detail: id }));
   }
 
-  function go(id) {
+  function go(id, mode) {
     if (!pages[id] || id === cur || busy) return;
     if (!cur) return show(id);
     busy = true;
     const old = pages[cur], nw = pages[id];
+    if (mode === 'fade') {           // arriving from the cube: the screen is already the paper colour, fade Works in
+      nw.classList.add('under'); $('.front', nw).scrollTop = 0;
+      old.classList.add('fading');
+      mark(id);
+      window.dispatchEvent(new CustomEvent('pagechange', { detail: id }));
+      setTimeout(() => {
+        old.classList.remove('fading', 'current');
+        show(id); busy = false;
+        if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+      }, 700);
+      return;
+    }
     nw.classList.add('under'); $('.front', nw).scrollTop = 0;
     const sheet = $('#sheet');
     if (!reduce) sheet.classList.add('on');

@@ -120,22 +120,77 @@
       lastX = e.clientX; lastT = now;
     }, { passive: true });
 
+    let baseZ = 4.3;
     const size = () => {
-      const w = stage.clientWidth, h = stage.clientHeight;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h;
-      camera.position.z = w / h < .9 ? 5.2 : 4.3;
+      baseZ = stage.clientWidth / stage.clientHeight < .9 ? 5.2 : 4.3;
       camera.updateProjectionMatrix();
+      if (typeof flyApply === "function") { flyApply(); renderer.render(scene, camera); } // repaint at once so a resize never flashes blank
     };
-    const ro = new ResizeObserver(size); ro.observe(stage); size();
+    const ro = new ResizeObserver(size); ro.observe(canvas); size();
 
     const home = document.getElementById('home');
+    const front = home.querySelector('.front');
+    const fade = [...home.querySelectorAll('.intro, .practice, .hint')];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- scroll on Home flies into the spinning cube, then on to Works ---------- */
+    let z = 0, zT = 0, leaving = false, r0 = null;
+    const veil = document.createElement('div'); veil.className = 'veil'; stage.appendChild(veil);
+    const atBottom = () => front.scrollTop + front.clientHeight >= front.scrollHeight - 2;
+    const push = (d, e) => {
+      if (leaving || !document.body.classList.contains('at-home')) return;
+      if (d > 0 && zT === 0 && !atBottom()) return;      // let a tall (mobile) Home scroll first
+      if (d < 0 && zT === 0) return;
+      e.preventDefault();
+      zT = Math.max(0, Math.min(1, zT + d));
+    };
+    front.addEventListener('wheel', e => push(e.deltaY / 1600, e), { passive: false });
+    let ty = null;
+    front.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+    front.addEventListener('touchmove', e => { const y = e.touches[0].clientY; if (ty !== null) push((ty - y) / 700, e); ty = y; }, { passive: false });
+    addEventListener('keydown', e => { if (document.body.classList.contains('at-home') && (e.key === 'ArrowDown' || e.key === ' ')) push(.12, e); });
+    addEventListener('pagechange', e => {
+      if (e.detail === 'home') { z = zT = 0; leaving = false; flyApply(); }
+    });
+
+    const ease = t => t * t * (3 - 2 * t);
+    const lerp1 = (a, b, t) => a + (b - a) * t;
+    var flyApply = () => {
+      const t = ease(z);
+      // the canvas grows from its place on the page to the full screen
+      if (z > 0) {
+        if (!r0) r0 = stage.getBoundingClientRect();
+        const g = ease(Math.min(1, z / .45));
+        Object.assign(canvas.style, {
+          position: 'fixed', zIndex: 5,
+          left: lerp1(r0.left, 0, g) + 'px', top: lerp1(r0.top, 0, g) + 'px',
+          width: lerp1(r0.width, innerWidth, g) + 'px', height: lerp1(r0.height, innerHeight, g) + 'px'
+        });
+      } else {
+        r0 = null; canvas.removeAttribute('style');
+      }
+      fade.forEach(el => { el.style.opacity = String(Math.max(0, 1 - z * 3)); });
+      veil.style.opacity = String(Math.max(0, (z - .78) / .22));
+      // camera flies from outside to inside the glass, looking through the far wall
+      camera.position.set(0, lerp1(1.45, .5, t), lerp1(baseZ, .05, t));
+      camera.lookAt(0, lerp1(.38, .48, t), lerp1(0, -1.2, t));
+      camera.fov = lerp1(30, 62, t); camera.updateProjectionMatrix();
+    };
+
+    let lastT0 = performance.now();
     const tick = () => {
       requestAnimationFrame(tick);
+      const now0 = performance.now(), dt = Math.min(.1, (now0 - lastT0) / 1000); lastT0 = now0;
       if (document.hidden || getComputedStyle(home).visibility === 'hidden') return;
       const idle = still ? 0 : .0022 * drift;
       vel += (idle - vel) * .025;          // ease back to a slow drift in the last direction
       cube.rotation.y += vel;
+      z += (zT - z) * (1 - Math.pow(.92, dt * 60)); if (Math.abs(zT - z) < .002) z = zT;
+      flyApply();
+      if (z > .97 && zT === 1 && !leaving) { leaving = true; window.goPage && window.goPage('works', 'fade'); }
       renderer.render(scene, camera);
     };
     tick();

@@ -157,19 +157,10 @@ figcaption b { font-weight: 400; color: var(--ink); }
 
 /* ---------- lightbox ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(247,243,236,.97); display: grid; place-items: center; padding: 40px 24px 80px; }
-/* works opener: scroll zooms into a Catena painting */
-.zoom { height: 280vh; position: relative; }
-.zoom-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
-.zoom-art { position: relative; width: min(84vw, 84vh * 1.3426); aspect-ratio: 7289 / 5429; transform-origin: 49% 49%; will-change: transform; }
-.zoom-art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.zoom-art .zoom-detail { left: 32%; top: 33%; width: 38%; height: 40%; opacity: 0; transition: opacity .4s; }
-.zoom-art.near .zoom-detail { opacity: 1; }
-.zoom-title { position: absolute; left: 0; right: 0; bottom: max(120px, 13vh); text-align: center; pointer-events: none; }
-.zoom-title h2 { font-size: clamp(56px, 10vw, 150px); margin: 4px 0 10px; color: var(--ink); text-shadow: 0 0 40px rgba(247,243,236,.9), 0 0 12px rgba(247,243,236,.8); }
-.zoom-title .small { letter-spacing: .2em; text-transform: uppercase; font-size: 12px; color: var(--soft); margin: 0; }
-.zoom-sub { font-size: 13px; color: var(--soft); margin: 0; }
-.zoom-cap { position: absolute; left: 24px; bottom: 96px; margin: 0; font-size: 13px; color: var(--ink); background: rgba(247,243,236,.82); padding: 8px 12px; opacity: 0; transition: opacity .6s; }
-.zoom-cap.on { opacity: 1; }
+/* home: scrolling flies into the cube; the veil fades to paper before Works */
+.veil { position: fixed; inset: 0; background: var(--ground); opacity: 0; pointer-events: none; z-index: 6; }
+.page.fading { transition: opacity .7s ease; opacity: 0; z-index: 3; }
+.stage .hint, .intro, .practice { transition: none; }
 
 /* clay piece: photo turnaround, cursor-driven */
 .peak { position: relative; height: min(64vh, 560px); display: grid; place-items: center; }

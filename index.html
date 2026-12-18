@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tian Yuan · Paraart Studio</title>
+<meta name="claude:search" content="Interactive portfolio website mock-up for a London-based painter. Opens with a hello that cycles through languages, then a 3D glass cube that turns with the cursor; pages turn like a book onto handmade paper marked with a red symbol. Sections for works, studio process, about and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- the red 化 mark, reused everywhere -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hua" viewBox="0 0 64 160">
+    <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 22 C18 52 21 84 19 124"/>
+      <path d="M19 52 L7 66"/>
+      <path d="M44 14 C46 50 42 92 44 126"/>
+      <path d="M44 92 L56 80"/>
+    </g>
+    <g fill="currentColor"><circle cx="20" cy="13" r="8"/><circle cx="44" cy="136" r="8"/></g>
+  </symbol>
+</svg>
+
+<div id="loader" class="loader" aria-live="polite">
+  <div class="hello"><span class="dot"></span><span id="word">Hello</span></div>
+</div>
+
+<header class="brand"><a href="#home" data-go="home">Tian Yuan</a></header>
+
+<main id="book">
+  <div class="sheet" id="sheet" aria-hidden="true"><svg class="mark"><use href="#hua"/></svg></div>
+
+  <section class="page" id="home" data-title="Home">
+    <div class="front">
+      <div class="home">
+        <div class="intro">
+          <h1>Tian Yuan</h1>
+          <p class="lede">Tian Yuan is a London-based artist working between image, language, symbol and pattern. Her work explores how these forms can open conversations across languages and writing systems.</p>
+          <p class="small">Paraart Studio · London / Beijing</p>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="cube" aria-label="Glass cube with ink drawings, turning in 3D"></canvas>
+          <p class="hint">Move across the cube to turn it</p>
+        </div>
+        <div class="practice">
+          <p>Paraart Studio works in the space beside dominant systems, using painting as a slower method of observation.</p>
+          <p>The practice is shaped by long-term movement between calligraphy, oil painting, and multiple writing traditions.</p>
+          <p>Traditional materials are used intentionally to hold friction, uncertainty, and human duration against automated speed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="works" data-title="Works">
+    <div class="front">
+      <div class="wrap">
+        <h2>Works</h2>
+        <div class="series">
+          <div class="series-head">
+            <h3>A 30' Catena</h3>
+            <p>Mineral pigments, ground and bound by hand, on handmade Khadi, Chinese and Indian papers and silk. Each work is built from the oracle-bone character 化 (hua) repeated as a unit.</p>
+          </div>
+          <div class="strip" id="catena"></div>
+        </div>
+        <div class="series">
+          <div class="series-head">
+            <h3>Things <span class="zh">物</span></h3>
+            <p>Oil and gold leaf on canvas, 2014.</p>
+          </div>
+          <div class="strip" id="things"></div>
+        </div>
+        <p class="note">Mock-up: titles, sizes and years for some Catena works still need confirming.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="studio" data-title="Studio">
+    <div class="front">
+      <div class="wrap">
+        <h2>Studio</h2>
+        <p class="lede">Painting begins with material: grinding, washing, refining and binding pigments from minerals such as malachite and cinnabar, and shaping clay and glaze by hand.</p>
+        <div class="process" id="process"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="about" data-title="About">
+    <div class="front">
+      <div class="wrap about">
+        <figure class="portrait"><img src="assets/studio/portrait.jpg" alt="Tian Yuan in her studio beside a yellow Catena work"></figure>
+        <div class="about-text">
+          <h2>About</h2>
+          <p class="lede">Tian Yuan is a London-based artist working between image, language, symbol and pattern. Her work explores how these forms can open conversations across languages and writing systems.</p>
+          <p>Her practice moves between calligraphy, oil painting and several writing traditions. Recent work starts with preparing water-based pigments from natural and semi-precious minerals such as malachite and cinnabar. Grinding, washing, refining and binding these materials is both technical and reflective: natural irregularities, tonal variation and geological memory become part of the painting's language.</p>
+          <h3>Selected exhibitions</h3>
+          <ul class="cv" id="cv"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="contact" data-title="Contact">
+    <div class="front">
+      <div class="wrap contact">
+        <h2>Contact</h2>
+        <p class="lede">For exhibition proposals, studio visits, acquisitions and collaborations.</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:parartystudio88@gmail.com">parartystudio88@gmail.com</a></dd>
+          <dt>Phone</dt><dd><a href="tel:+447541591570">+44 7541 591570</a></dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/paraartystudio">@paraartystudio</a></dd>
+        </dl>
+        <svg class="mark-inline"><use href="#hua"/></svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="dock" aria-label="Main">
+  <a href="#home" data-go="home">Home</a>
+  <a href="#works" data-go="works">Works</a>
+  <a href="#studio" data-go="studio">Studio</a>
+  <a href="#about" data-go="about">About</a>
+  <a href="#contact" data-go="contact">Contact</a>
+</nav>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""><p></p><button aria-label="Close">Close</button></div>
+
+<script src="js/site.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/cube.js"></script>
+</body>
+</html>

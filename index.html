@@ -9,36 +9,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 </head>
 <body>
 
-<!-- the red 化 mark, reused everywhere -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="hua" viewBox="0 0 64 160">
-    <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M20 22 C18 52 21 84 19 124"/>
-      <path d="M19 52 L7 66"/>
-      <path d="M44 14 C46 50 42 92 44 126"/>
-      <path d="M44 92 L56 80"/>
-    </g>
-    <g fill="currentColor"><circle cx="20" cy="13" r="8"/><circle cx="44" cy="136" r="8"/></g>
-  </symbol>
-</svg>
-
 <div id="loader" class="loader" aria-live="polite">
-  <div class="hello"><span class="dot"></span><span id="word">Hello</span></div>
+  <div class="hello"><img class="dot" src="assets/brand/mark.png" alt=""><span id="word">Hello</span></div>
 </div>
 
-<header class="brand"><a href="#home" data-go="home">Tian Yuan</a></header>
+<header class="brand"><a href="#home" data-go="home"><img src="assets/brand/mark.png" alt="">Tian Yuan</a></header>
 
 <main id="book">
-  <div class="sheet" id="sheet" aria-hidden="true"><svg class="mark"><use href="#hua"/></svg></div>
+  <div class="sheet" id="sheet" aria-hidden="true"><img class="mark" src="assets/brand/mark.png" alt=""></div>
 
   <section class="page" id="home" data-title="Home">
     <div class="front">
       <div class="home">
         <div class="intro">
-          <h1>Tian Yuan</h1>
+          <h1><img class="h1-mark" src="assets/brand/mark.png" alt="">Tian Yuan</h1>
           <p class="lede">Tian Yuan is a London-based artist working between image, language, symbol and pattern. Her work explores how these forms can open conversations across languages and writing systems.</p>
           <p class="small">Paraart Studio · London / Beijing</p>
         </div>
@@ -113,7 +102,7 @@
           <dt>Phone</dt><dd><a href="tel:+447541591570">+44 7541 591570</a></dd>
           <dt>Instagram</dt><dd><a href="https://www.instagram.com/paraartystudio">@paraartystudio</a></dd>
         </dl>
-        <svg class="mark-inline"><use href="#hua"/></svg>
+        <img class="mark-inline" src="assets/brand/mark.png" alt="">
       </div>
     </div>
   </section>

@@ -5,8 +5,15 @@
 
   /* ---------- content ---------- */
   const W = 'assets/works/', S = 'assets/studio/';
-  // Paintings: emptied on 18 Dec 2026, waiting for the selection Violetta is sending
-  const paintings = [];
+  // Paintings: Violetta's selection, 18 Dec 2026
+  const paintings = [
+    ['catena-17-a.jpg', "A 30' Catena 17, A", 'Mineral pigments on handmade paper'],
+    ['catena-17-b.jpg', "A 30' Catena 17, B", 'Mineral pigments on handmade paper'],
+    ['catena-ty13.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
+    ['catena-ty14.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
+    ['catena-n1-a.jpg', "A 30' Catena, N.1, A", 'Mineral pigments on handmade paper'],
+    ['catena-n1-b.jpg', "A 30' Catena, N.1, B", 'Mineral pigments on handmade paper'],
+  ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],
     ['drawing-garden.jpg', 'Drawing from life, Dumfries House'],

@@ -166,11 +166,12 @@
         r0 = null; canvas.removeAttribute('style');
       }
       fade.forEach(el => { el.style.opacity = String(Math.max(0, 1 - z * 4)); });
-      // camera flies from outside to inside the glass, looking through the far wall
-      camera.position.set(0, lerp1(1.45, .5, t), lerp1(baseZ, .05, t));
-      camera.up.set(Math.sin(t * .22), Math.cos(t * .22), 0);   // a slight bank as we dive in
-      camera.lookAt(0, lerp1(.38, .48, t), lerp1(0, -1.2, t));
-      camera.fov = lerp1(30, 78, t * t); camera.updateProjectionMatrix();
+      // camera travels in a straight line along its own line of sight, into the cube: no tilt, no change of angle
+      const k = .985 * t;
+      camera.up.set(0, 1, 0);
+      camera.position.set(0, 1.45 + (.38 - 1.45) * k, baseZ * (1 - k));
+      camera.lookAt(0, .38, 0);
+      camera.fov = lerp1(30, 58, t * t); camera.updateProjectionMatrix();
     };
 
     let lastT0 = performance.now();
@@ -181,7 +182,7 @@
       const idle = still ? 0 : .0022 * drift;
       vel += (idle - vel) * .025;          // ease back to a slow drift in the last direction
       cube.rotation.y += vel;
-      if (flyStart) { const p = Math.min(1, (now0 - flyStart) / FLY); z = Math.pow(p, 1.8); vel += (.11 * p - vel) * .2; }   // accelerating dive; the cube whips round as we go in
+      if (flyStart) { const p = Math.min(1, (now0 - flyStart) / FLY); z = Math.pow(p, 1.8); vel += ((drift >= 0 ? 1 : -1) * .07 * p - vel) * .2; }   // accelerating dive; the cube whips round as we go in
       flyApply();
       if (flyStart && z > .68 && !leaving) { leaving = true; window.goPage && window.goPage('works', 'slide'); }
       renderer.render(scene, camera);

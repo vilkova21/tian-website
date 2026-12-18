@@ -116,7 +116,7 @@
         nw.classList.remove('sliding', 'in');
         show(id); busy = false;
         if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
-      }, 1000);
+      }, 760);
       return;
     }
     nw.classList.add('under'); $('.front', nw).scrollTop = 0;

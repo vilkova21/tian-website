@@ -139,14 +139,14 @@
     /* ---------- scroll on Home flies into the spinning cube, then on to Works ---------- */
     /* ---------- a click or tap anywhere on Home flies into the spinning cube; Works slides in behind a wooden frame ---------- */
     let z = 0, flyStart = 0, leaving = false, r0 = null;
-    const FLY = still ? 1 : 1150;     // ms
+    const FLY = still ? 1 : 900;     // ms
     front.addEventListener('click', e => {
       if (flyStart || e.target.closest('a, button, [data-go], .dock, input, textarea')) return;
       if (!document.body.classList.contains('at-home') || (getSelection && String(getSelection()).length)) return;
       flyStart = performance.now(); stage.classList.add('used');
     });
     addEventListener('pagechange', e => {
-      if (e.detail === 'home') { z = 0; flyStart = 0; leaving = false; flyApply(); }
+      if (e.detail === 'home') { z = 0; flyStart = 0; leaving = false; vel = .0025; flyApply(); }
     });
 
     const ease = t => t * t * (3 - 2 * t);
@@ -168,8 +168,9 @@
       fade.forEach(el => { el.style.opacity = String(Math.max(0, 1 - z * 4)); });
       // camera flies from outside to inside the glass, looking through the far wall
       camera.position.set(0, lerp1(1.45, .5, t), lerp1(baseZ, .05, t));
+      camera.up.set(Math.sin(t * .22), Math.cos(t * .22), 0);   // a slight bank as we dive in
       camera.lookAt(0, lerp1(.38, .48, t), lerp1(0, -1.2, t));
-      camera.fov = lerp1(30, 62, t); camera.updateProjectionMatrix();
+      camera.fov = lerp1(30, 78, t * t); camera.updateProjectionMatrix();
     };
 
     let lastT0 = performance.now();
@@ -180,9 +181,9 @@
       const idle = still ? 0 : .0022 * drift;
       vel += (idle - vel) * .025;          // ease back to a slow drift in the last direction
       cube.rotation.y += vel;
-      if (flyStart) { const p = Math.min(1, (now0 - flyStart) / FLY); z = p * p * (2 - p) * .6 + p * p * .4; }   // quick, still gathering speed at the end
+      if (flyStart) { const p = Math.min(1, (now0 - flyStart) / FLY); z = Math.pow(p, 1.8); vel += (.11 * p - vel) * .2; }   // accelerating dive; the cube whips round as we go in
       flyApply();
-      if (flyStart && z > .8 && !leaving) { leaving = true; window.goPage && window.goPage('works', 'slide'); }
+      if (flyStart && z > .68 && !leaving) { leaving = true; window.goPage && window.goPage('works', 'slide'); }
       renderer.render(scene, camera);
     };
     tick();

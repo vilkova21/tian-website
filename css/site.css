@@ -157,6 +157,11 @@ figcaption b { font-weight: 400; color: var(--ink); }
 
 /* ---------- lightbox ---------- */
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(247,243,236,.97); display: grid; place-items: center; padding: 40px 24px 80px; }
+/* clay piece: photo turnaround, cursor-driven */
+.peak { position: relative; height: min(64vh, 560px); display: grid; place-items: center; }
+#peak { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.peak .hint { bottom: 0; }
+.peak.used .hint { opacity: 0; }
 .lightbox[hidden] { display: none; }
 .lightbox img { max-height: 78vh; max-width: 92vw; width: auto; }
 .lightbox p { font-size: 14px; color: var(--soft); margin: 12px 0 0; text-align: center; }
@@ -170,6 +175,7 @@ figcaption b { font-weight: 400; color: var(--ink); }
   .process { display: flex; flex-direction: column; gap: 32px; }
   .process figure { margin: 0 !important; }
   .strip img { height: 46vh; }
+  .peak { height: 52vh; }
   .dock a { padding: 10px 11px; font-size: 13px; }
   .contact dl { grid-template-columns: minmax(0,1fr); font-size: 20px; }
 }

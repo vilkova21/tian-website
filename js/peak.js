@@ -1,51 +1,63 @@
 {
-  /* The glazed stoneware peak, turned from Tian's 26 hand-held photographs.
-     Each frame is a colour JPEG plus an alpha mask (the kitchen background
-     was cut away), composited once into an offscreen canvas.
+  /* The glazed stoneware peak, turned from Tian's hand-held photographs.
+     24 photos were cut out, lined up and evened out in exposure, then
+     in-between frames were generated from the motion between neighbours
+     (optical flow), giving 72 evenly spaced frames for one smooth turn.
+     Each file holds the colour on the left and the cut-out mask on the right.
      Moving the cursor across it turns it that way; it then eases back to a
      slow drift in the last direction, like the cube on the home page. */
   const canvas = document.getElementById('peak');
   const stage = document.getElementById('peakStage');
   const page = document.getElementById('works');
   if (canvas) {
-    const N = 26, frames = new Array(N);
-    let loaded = 0, started = false;
-    const pad = n => String(n).padStart(2, '0');
-    const img = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+    const N = 72, frames = new Array(N);
+    let started = false;
+    const name = k => `assets/peak/p${String(k).padStart(3, '0')}.jpg`;
+    const build = im => {
+      const w = im.width / 2, h = im.height;
+      const o = document.createElement('canvas'); o.width = w; o.height = h;
+      const g = o.getContext('2d', { willReadFrequently: true });
+      g.drawImage(im, w, 0, w, h, 0, 0, w, h);
+      const m = g.getImageData(0, 0, w, h).data;
+      g.clearRect(0, 0, w, h);
+      g.drawImage(im, 0, 0, w, h, 0, 0, w, h);
+      const col = g.getImageData(0, 0, w, h), c = col.data;
+      for (let i = 3; i < c.length; i += 4) c[i] = m[i - 3];
+      g.putImageData(col, 0, 0);
+      return o;
+    };
     const loadAll = () => {
       if (started) return; started = true;
-      for (let k = 0; k < N; k++) {
-        Promise.all([img(`assets/peak/s${pad(k)}.jpg`), img(`assets/peak/m${pad(k)}.png`)]).then(([c, m]) => {
-          if (!c || !m) return;
-          const o = document.createElement('canvas'); o.width = c.width; o.height = c.height;
-          const g = o.getContext('2d');
-          g.drawImage(c, 0, 0);
-          g.globalCompositeOperation = 'destination-in';
-          g.drawImage(m, 0, 0);
-          frames[k] = o; loaded++;
-        });
-      }
+      // coarse frames first (every 6th), then fill in, so it can turn straight away
+      const order = [];
+      for (const step of [6, 3, 1]) for (let k = 0; k < N; k += step) if (!order.includes(k)) order.push(k);
+      let i = 0;
+      const next = () => {
+        if (i >= order.length) return;
+        const k = order[i++], im = new Image();
+        im.onload = () => { frames[k] = build(im); next(); };
+        im.onerror = next;
+        im.src = name(k);
+      };
+      for (let p = 0; p < 4; p++) next();
     };
-    // start loading once the page is idle, or straight away if Works is opened first
     setTimeout(loadAll, 1500);
     addEventListener('hashchange', () => { if (location.hash === '#works') loadAll(); });
     if (location.hash === '#works') loadAll();
 
     const ctx = canvas.getContext('2d');
-    let W = 0, H = 0, dpr = 1;
     const size = () => {
-      dpr = Math.min(devicePixelRatio || 1, 2);
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.round(canvas.clientWidth * dpr); canvas.height = Math.round(canvas.clientHeight * dpr);
     };
     new ResizeObserver(size).observe(canvas); size();
 
-    // shadow under the piece
+    // soft shadow under the piece
     const shadow = document.createElement('canvas'); shadow.width = 256; shadow.height = 64;
     {
-      const g = shadow.getContext('2d'), grd = g.createRadialGradient(128, 32, 4, 128, 32, 128);
-      grd.addColorStop(0, 'rgba(60,45,30,.55)'); grd.addColorStop(1, 'rgba(60,45,30,0)');
-      g.setTransform(1, 0, 0, .25, 0, 24); g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+      const g = shadow.getContext('2d'), grd = g.createRadialGradient(128, 128, 4, 128, 128, 128);
+      grd.addColorStop(0, 'rgba(60,45,30,.32)'); grd.addColorStop(1, 'rgba(60,45,30,0)');
+      g.setTransform(1, 0, 0, .25, 0, 0); g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
     }
 
     let pos = 0, vel = 0, drift = 1, lastX = null, lastT = 0;
@@ -66,33 +78,21 @@
     }, { passive: true });
 
     const wrap = k => ((k % N) + N) % N;
+    // nearest loaded frame at or before k (while the fine frames are still arriving)
+    const pick = k => { for (let d = 0; d < N; d++) if (frames[wrap(k - d)]) return [wrap(k - d), d]; return [-1, 0]; };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const draw = () => {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const a = wrap(Math.floor(pos)), b = wrap(a + 1), t = pos - Math.floor(pos);
-      const fa = frames[a] || frames.find(Boolean);
-      if (!fa) return;
-      const fb = frames[b];
-      const s = Math.min(canvas.width / fa.width, canvas.height / fa.height) * .86;
-      const w = fa.width * s, h = fa.height * s, x = (canvas.width - w) / 2;
-      // hover: a slow bob plus a slight sway; the shadow stays on the ground and breathes with the height
-      const tm = performance.now() / 1000, bob = still ? 0 : Math.sin(tm * 1.1);   // -1 .. 1
-      const lift = h * (.10 + .035 * bob);
-      const ground = canvas.height * .93;
-      const y = ground - h * .95 - lift;
-      const k = 1 - (lift / h - .065) * 2.2;                  // higher = smaller, fainter shadow
-      ctx.globalAlpha = Math.max(.25, .55 * k);
-      const sw = w * .7 * k;
-      ctx.drawImage(shadow, (canvas.width - sw) / 2, ground - h * .05, sw, h * .1);
+      const base = Math.floor(pos), t = pos - base;
+      const [a, back] = pick(base);
+      if (a < 0) return;
+      const fa = frames[a], fb = back === 0 ? frames[wrap(base + 1)] : null;
+      const s = Math.min(canvas.width / fa.width, canvas.height / fa.height);
+      const w = fa.width * s, h = fa.height * s, x = (canvas.width - w) / 2, y = (canvas.height - h) / 2;
       ctx.globalAlpha = 1;
-      ctx.save();
-      ctx.translate(canvas.width / 2, y + h);
-      ctx.rotate(still ? 0 : Math.sin(tm * .7) * .012);
-      ctx.translate(-canvas.width / 2, -(y + h));
+      ctx.drawImage(shadow, x + w * .1, y + h * .9, w * .8, h * .09);
       ctx.drawImage(fa, x, y, w, h);
-      if (fb && t > .02) { ctx.globalAlpha = t; ctx.drawImage(fb, x, y, w, h); ctx.globalAlpha = 1; }
-      ctx.restore();
+      if (fb && t > .05) { ctx.globalAlpha = t; ctx.drawImage(fb, x, y, w, h); ctx.globalAlpha = 1; }
     };
     const tick = () => {
       requestAnimationFrame(tick);

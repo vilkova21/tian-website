@@ -90,13 +90,16 @@ h3 { font-size: 32px; }
 .home {
   min-height: 100%; display: grid; grid-template-columns: minmax(0,1fr);
   grid-template-areas: "intro" "practice"; align-content: center; position: relative;
-  max-width: 1400px; margin: 0 auto; padding: 80px 32px 120px 12vw; row-gap: 8px;
+  max-width: 1400px; margin: 0 auto; padding: 80px 32px 120px var(--edge); row-gap: 8px;
 }
 .intro { grid-area: intro; position: relative; z-index: 2; max-width: 34rem; }
 .practice { grid-area: practice; max-width: 68ch; color: var(--ink); font-size: 15px; position: relative; z-index: 2; }
 .practice p { margin: 0 0 .8em; }
 /* the cube is larger and softer, and reaches in under the text, as on the old site */
-.stage { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-42%, -50%); width: min(920px, 78vw); height: min(84vh, 820px); }
+/* --edge is both the text's left margin and the gap between the cube and the right border.
+   The canvas has ~16% empty space (averaged as it turns) to the right of the cube, so it is pulled past the edge by that much. */
+.home { --edge: 5vw; --stage-w: min(920px, 78vw); }
+.stage { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); width: var(--stage-w); right: calc(var(--edge) - var(--stage-w) * .165); height: min(84vh, 820px); }
 #cube { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: .62; }
 .hint { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--soft); margin: 0; transition: opacity 1s; }
 .stage.used .hint { opacity: 0; }
@@ -199,7 +202,7 @@ body.at-home .front a, body.at-home .front button { cursor: pointer; }
 
 @media (max-width: 820px) {
   .home { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "stage" "practice"; padding: 72px 20px 120px; }
-  .stage { position: relative; left: auto; top: auto; transform: none; width: auto; height: 70vh; margin: -8vh -10% -12vh; grid-area: stage; }
+  .stage { position: relative; left: auto; right: auto; top: auto; transform: none; width: auto; height: 70vh; margin: -8vh -10% -12vh; grid-area: stage; }
   .rooms { grid-template-columns: minmax(0,1fr); gap: 44px; }
   .series-head, .about { grid-template-columns: minmax(0,1fr); }
   .portrait { position: static; }
@@ -223,5 +226,5 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 .practice { font-weight: 450; }
 
 /* second part (studio + statement) sits well below the bio */
-.home .practice { margin-top: clamp(56px, 12vh, 140px); }
+.home .practice { margin-top: clamp(40px, 7vh, 95px); }
 .home .practice .studio-line { color: var(--ink); opacity: .8; margin-bottom: 1.2em; }

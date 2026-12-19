@@ -19,7 +19,7 @@
   const ceramics = [
     ['cut-dish2-top.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · from above'],
     ['cut-dish2-34.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · three-quarter view'],
-    ['cut-dish2-side.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · side view'],
+    ['cut-dish3-side.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · side view'],
   ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],

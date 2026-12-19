@@ -100,7 +100,12 @@ do {
   let gimg = CGImage(width: mw, height: mh, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: mw, space: gray, bitmapInfo: CGBitmapInfo(rawValue: 0), provider: prov, decode: nil, shouldInterpolate: false, intent: .defaultIntent)!
   var ci = CIImage(cgImage: gimg)
   let ext = ci.extent
-  ci = ci.clampedToExtent().applyingFilter("CIMorphologyMinimum", parameters: ["inputRadius": erode])
+  ci = ci.clampedToExtent()
+  for arg in CommandLine.arguments where arg.hasPrefix("close:") {   // fill notches: grow then shrink by the same amount
+    let r = Double(arg.dropFirst(6))!
+    ci = ci.applyingFilter("CIMorphologyMaximum", parameters: ["inputRadius": r]).applyingFilter("CIMorphologyMinimum", parameters: ["inputRadius": r])
+  }
+  ci = ci.applyingFilter("CIMorphologyMinimum", parameters: ["inputRadius": erode])
   ci = ci.applyingFilter("CIGaussianBlur", parameters: ["inputRadius": Double(CommandLine.arguments.count > 7 ? CommandLine.arguments[7] : "10")!]).cropped(to: ext)
   let ctxCI = CIContext(options: [.workingColorSpace: NSNull()])
   var out = [UInt8](repeating: 0, count: mw * mh)

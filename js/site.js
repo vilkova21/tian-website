@@ -21,6 +21,8 @@
     ['cut-dish2-34.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · three-quarter view'],
     ['cut-dish4-low.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · low view, on its three feet'],
   ];
+  // A 30' Catena, N.14 (terracotta) from Tian's table and "A 30' Catena,N.14.jpg", turned to lie landscape as Violetta sent it
+  const tiles = [['cut-catena14.jpg', "A 30' Catena, N.14", 'Terracotta · 40 tiles, each 10.3 × 10.3 cm']];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],
     ['drawing-garden.jpg', 'Drawing from life, Dumfries House'],
@@ -41,6 +43,7 @@
   const maskOf = f => /^cut-/.test(f) ? f.replace(/\.jpg$/, '-mask.png') : '';
   const fig = ([f, t, m], dir) =>
     `<figure data-src="${dir + esc(f)}"${maskOf(f) ? ` data-mask="${dir + esc(maskOf(f))}"` : ''} data-cap="${esc(t)}${m ? ' · ' + esc(m) : ''}"><img loading="lazy" src="${dir + esc(f)}" alt="${esc(t)}"${maskOf(f) ? ` class="cut" style="-webkit-mask-image:url('${dir + esc(maskOf(f))}');mask-image:url('${dir + esc(maskOf(f))}')"` : ''}><figcaption><b>${esc(t)}</b>${m ? '<br>' + esc(m) : ''}</figcaption></figure>`;
+  if ($('#tilesStrip')) $('#tilesStrip').innerHTML = tiles.map(w => fig(w, W)).join('');
   if ($('#ceramicsStrip')) $('#ceramicsStrip').innerHTML = ceramics.map(w => fig(w, W)).join('');
   if ($('#paintingsStrip')) $('#paintingsStrip').innerHTML = paintings.map(w => fig(w, W)).join('');
   $('#process').innerHTML = process.map(([f, c]) => fig([f, c], S)).join('');

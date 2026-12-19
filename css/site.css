@@ -250,3 +250,6 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 /* the dish in motion: wide and low */
 .peak.dish { height: min(48vh, 440px); margin-bottom: 48px; }
 .peak.dish canvas { width: 100%; height: 100%; display: block; cursor: ew-resize; touch-action: pan-y; }
+
+/* the terracotta tile wall is shown by width */
+#tilesStrip img { height: auto; width: min(86vw, 1000px); }

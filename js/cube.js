@@ -53,13 +53,14 @@
     // Each wall's drawing, flattened from Tian's photographs and cleaned of what showed through the
     // glass (the other panes' edges and the far walls' panels), stored as grey ink: white = clear glass.
     const walls = [
-      { img: 'wall-front', pos: [0, 0, 1], rot: 0 },
-      { img: 'wall-right', pos: [1, 0, 0], rot: Math.PI / 2 },
-      { img: 'wall-back', pos: [0, 0, -1], rot: Math.PI },
-      { img: 'wall-left', pos: [-1, 0, 0], rot: -Math.PI / 2 },
+      { img: 'wall-garden', pos: [0, 0, 1], rot: 0 },
+      { img: 'wall-text', pos: [1, 0, 0], rot: Math.PI / 2 },
+      { img: 'wall-text', pos: [0, 0, -1], rot: Math.PI },
+      { img: 'wall-garden', pos: [-1, 0, 0], rot: -Math.PI / 2 },
     ];
 
-    const loadInk = name => new Promise(res => {
+    const inkCache = {};
+    const loadInk = name => inkCache[name] || (inkCache[name] = new Promise(res => {
       const im = new Image();
       im.onload = () => {
         const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
@@ -67,11 +68,11 @@
         const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
         for (let i = 0; i < p.length; i += 4) { const a = 255 - p[i]; p[i] = p[i + 1] = p[i + 2] = 28; p[i + 3] = a; }
         x.putImageData(d, 0, 0);
-        const t = new THREE.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
         res(t);
       };
-      im.src = `assets/cube/${name}.jpg?v=2`;
-    });
+      im.src = `assets/cube/${name}.jpg?v=3`;
+    }));
 
     walls.forEach(wl => {
       const w = S - P * .6, h = H - .02;

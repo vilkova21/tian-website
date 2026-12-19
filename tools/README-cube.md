@@ -1,13 +1,12 @@
-Cube walls (assets/cube/wall-*.jpg) are grey ink maps: white = clear glass, black = ink.
-Made from Tian's photos cube-31/32/33 with:
-  unwarp  cube-31.jpg w0.png 625 413 1182 413 1182 987 625 987 1000 920   (front)
-  unwarp  cube-32.jpg w1.png 955 420 1245 282 1245 832 955 935 1000 920   (right)
-  unwarp  cube-33.jpg w2.png 960 402 1255 287 1255 830 960 946 1000 920   (back)
-  unwarp  cube-32.jpg w3.png 510 300 910 420 915 935 515 845 1000 920     (left)
-  cleanwall w1.png c1.png rect:28,232,644,919 rect:682,222,982,840 seg:100,236,100,482
-  cleanwall w2.png c2.png rect:60,240,664,919 rect:716,238,990,882 seg:104,244,104,570
-  MINLEN=230 cleanwall w3.png c3.png
-  (front wall left as is)
-  alpha2jpg cN.png wall-NAME.jpg
-cleanwall keeps only the wall's own panels and removes long slanted lines: the other panes' edges
-and far panels that showed through the glass in the photos.
+Cube walls (assets/cube/wall-garden.jpg, wall-text.jpg): grey ink maps, white = clear glass, black = ink.
+Built from Tian's full-size photos Tian Yuan 31/32/33 (8000×5333) with wallsep: each wall is flattened
+from every photo that shows it, the photos are registered onto each other, and only ink present in all
+of them is kept. Drawing on that wall lines up in every photo; what shows through the glass (other walls,
+glass edges, far panel frames) shifts with the camera angle and drops out. tidy then clears the last
+faint ghosts.
+  wallsep wallS.jpg 2048 p31.jpg 2778 1836 5253 1836 5253 4387 2778 4387  p32.jpg 2267 1333 4044 1867 4067 4156 2289 3756  p33.jpg 2257 1457 4091 1783 4091 4274 2286 3783
+  wallsep wallE.jpg 2048 p32.jpg 4244 1867 5533 1253 5533 3698 4244 4156  p33.jpg 4267 1787 5578 1276 5578 3689 4267 4204
+  tidy wallS.jpg wall-garden.jpg clear:1506,0,2048,542 clear:1506,542,1657,1092 clear:387,0,505,273
+  tidy wallE.jpg wall-text.jpg keep:57,505,1354,2048 keep:1434,496,2003,1884
+The photos only show two walls head-on (garden + door, and the text panels), so the cube repeats them on
+the opposite sides, as before.

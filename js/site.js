@@ -7,11 +7,13 @@
   const W = 'assets/works/', S = 'assets/studio/';
   // Paintings: Violetta's selection, 18 Dec 2026. Cut out along the paper edge: each colour JPEG has a
   // matching -mask.png (alpha only) applied with CSS mask-image, so no mount, wall or frame shows.
+  // Titles, materials and sizes from Tian's table "A 30' Catena series0624.xlsx" (row thumbnails matched to
+  // the photos; A = left image in the table, B = right). Ordered as in the table.
   const paintings = [
-    ['cut-ty7.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['cut-ty8.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['cut-ty13.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
-    ['cut-ty14.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
+    ['cut-ty8.jpg', "A 30' Catena, N.6, A", 'India vashili paper, self-handmade mineral water colours, pencil · 34 × 47 cm'],
+    ['cut-ty7.jpg', "A 30' Catena, N.6, B", 'India vashili paper, self-handmade mineral water colours, pencil · 34 × 47 cm'],
+    ['cut-ty14.jpg', "A 30' Catena, N.9, A", 'Khadi paper from India, self-handmade mineral water colours · 44 × 33 cm · Private collection'],
+    ['cut-ty13.jpg', "A 30' Catena, N.9, B", 'Khadi paper from India, self-handmade mineral water colours · 44 × 33 cm · Private collection'],
   ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],

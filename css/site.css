@@ -234,3 +234,6 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 
 /* the hint sits just above the cube, centred on it (below, it clashed with the menu) */
 @media (min-width: 901px) { .home .hint { bottom: auto; top: 8%; } }
+
+/* paintings come in A/B pairs: a little extra air between one pair and the next */
+#paintingsStrip figure:nth-child(2n+3) { margin-left: 5vw; }

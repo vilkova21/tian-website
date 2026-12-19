@@ -93,7 +93,7 @@ h3 { font-size: 32px; }
   max-width: 1400px; margin: 0 auto; padding: 80px 32px 120px var(--edge); row-gap: 8px;
 }
 .intro { grid-area: intro; position: relative; z-index: 2; max-width: 34rem; }
-.practice { grid-area: practice; max-width: 68ch; color: var(--ink); font-size: 15px; position: relative; z-index: 2; }
+.practice { grid-area: practice; max-width: 96ch; color: var(--ink); font-size: 15px; position: relative; z-index: 2; }
 .practice p { margin: 0 0 .8em; }
 /* the cube is larger and softer, and reaches in under the text, as on the old site */
 /* --edge is both the text's left margin and the gap between the cube and the right border.
@@ -228,3 +228,6 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 /* second part (studio + statement) sits well below the bio */
 .home .practice { margin-top: clamp(40px, 7vh, 95px); }
 .home .practice .studio-line { color: var(--ink); opacity: .8; margin-bottom: 1.2em; }
+
+/* hand-set line breaks in the statement (desktop only; phones wrap normally) */
+@media (max-width: 900px) { .lb { display: none; } }

@@ -8,7 +8,6 @@
   // Paintings: Violetta's selection, 18 Dec 2026. Cut out along the paper edge: each colour JPEG has a
   // matching -mask.png (alpha only) applied with CSS mask-image, so no mount, wall or frame shows.
   const paintings = [
-    ['cut-17-a.jpg', "A 30' Catena 17, A", 'Mineral pigments on handmade paper'],
     ['cut-ty7.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
     ['cut-ty8.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],
     ['cut-ty13.jpg', "A 30' Catena", 'Mineral pigments on handmade paper'],

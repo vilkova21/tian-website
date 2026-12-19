@@ -10,3 +10,6 @@ faint ghosts.
   tidy wallE.jpg wall-text.jpg keep:57,505,1354,2048 keep:1434,496,2003,1884
 The photos only show two walls head-on (garden + door, and the text panels), so the cube repeats them on
 the opposite sides, as before.
+Text wall squared up afterwards: rectify wallE-tidy.jpg rE.jpg 2010 (fits the big panel's four borders and
+warps the wall so the panels stand upright on the bottom edge), then
+  tidy rE.jpg wall-text.jpg keep:30,585,1175,1930 keep:1330,585,1800,1930

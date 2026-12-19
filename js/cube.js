@@ -71,7 +71,7 @@
         const t = new THREE.CanvasTexture(c); t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
         res(t);
       };
-      im.src = `assets/cube/${name}.jpg?v=3`;
+      im.src = `assets/cube/${name}.jpg?v=4`;
     }));
 
     walls.forEach(wl => {

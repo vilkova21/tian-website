@@ -246,3 +246,7 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 #ceramicsStrip { align-items: flex-end; }
 #ceramicsStrip img { height: min(40vh, 360px); }
 #ceramicsStrip figure:last-child img { height: auto; width: min(52vw, 620px); }
+
+/* the dish in motion: wide and low */
+.peak.dish { height: min(48vh, 440px); margin-bottom: 48px; }
+.peak.dish canvas { width: 100%; height: 100%; display: block; cursor: ew-resize; touch-action: pan-y; }

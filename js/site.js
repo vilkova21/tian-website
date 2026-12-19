@@ -15,11 +15,11 @@
     ['cut-ty8.jpg', "A 30' Catena, N.9, A", 'Khadi paper from India, self-handmade mineral water colours · 44 × 33 cm · Private collection'],
     ['cut-ty7.jpg', "A 30' Catena, N.9, B", 'Khadi paper from India, self-handmade mineral water colours · 44 × 33 cm · Private collection'],
   ];
-  // Ceramics: three views of the glazed dish, cut out of Violetta's videos (IMG_1780, 1781, 1782), 19 Dec 2026
+  // Ceramics: three still views of the glazed dish, cut out of Violetta's videos (IMG_1780, 1782), 19 Dec 2026
   const ceramics = [
     ['cut-dish2-top.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · from above'],
     ['cut-dish2-34.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · three-quarter view'],
-    ['cut-dish3-side.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · side view'],
+    ['cut-dish4-low.jpg', 'A Fleeting Life on Three Points', 'Glazed ceramic, 2026 · low view, on its three feet'],
   ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],

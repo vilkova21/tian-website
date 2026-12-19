@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400;500&family=Noto+Serif+SC:wght@300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/site.css?v=30">
 <link rel="icon" type="image/png" href="assets/brand/favicon.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 </head>
@@ -106,6 +106,10 @@
             <h3>A Fleeting Life on Three Points <span class="zh">三点浮生</span></h3>
             <p>Glazed ceramic, 2026. A dark glaze pools across the centre while a celadon ridge folds in from one edge; the piece rests on three small round feet.</p>
           </div>
+          <div class="peak dish" id="dishStage">
+            <canvas id="dish" aria-label="A Fleeting Life on Three Points, tilting slowly from above to eye level"></canvas>
+            <p class="hint">Move across the piece to tilt it</p>
+          </div>
           <div class="strip" id="ceramicsStrip"></div>
         </div>
         <p class="note">Mock-up: the sizes of the clay pieces still need confirming.</p>
@@ -165,9 +169,10 @@
 
 <div class="lightbox" id="lightbox" hidden><img alt=""><p></p><button aria-label="Close">Close</button></div>
 
-<script src="js/site.js?v=17"></script>
+<script src="js/site.js?v=18"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/cube.js?v=14"></script>
 <script src="js/peak.js?v=3"></script>
+<script src="js/dish.js?v=1"></script>
 </body>
 </html>

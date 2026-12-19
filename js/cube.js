@@ -125,12 +125,20 @@
 
     /* ---------- scroll on Home flies into the spinning cube, then on to Works ---------- */
     /* ---------- a click or tap anywhere on Home flies into the spinning cube; Works slides in behind a wooden frame ---------- */
-    let z = 0, flyStart = 0, leaving = false, r0 = null;
-    const FLY = still ? 1 : 900;     // ms
+    let z = 0, flyStart = 0, leaving = false, r0 = null, o0 = null, rotStart = 0, rotTarget = 0;
+    const FLY = still ? 1 : 1500;     // ms
     front.addEventListener('click', e => {
       if (flyStart || e.target.closest('a, button, [data-go], .dock, input, textarea')) return;
       if (!document.body.classList.contains('at-home') || (getSelection && String(getSelection()).length)) return;
       flyStart = performance.now(); stage.classList.add('used');
+      // turn on, in the direction it is already spinning, until a text wall faces us square-on
+      rotStart = cube.rotation.y;
+      const dir = drift >= 0 ? 1 : -1, faces = [-Math.PI / 2, Math.PI];   // text walls at +x and -z
+      let best = null;
+      for (let k = -3; k <= 3; k++) for (const f of faces) {
+        const th = f + k * 2 * Math.PI, d = (th - rotStart) * dir;
+        if (d > .35 && (best === null || d < (best - rotStart) * dir)) best = th; }
+      rotTarget = best;
     });
     addEventListener('pagechange', e => {
       if (e.detail === 'home') { z = 0; flyStart = 0; leaving = false; vel = .0025; flyApply(); }
@@ -142,11 +150,12 @@
       const t = ease(z);
       // the canvas grows from its place on the page to the full screen
       if (z > 0) {
-        if (!r0) r0 = stage.getBoundingClientRect();
+        if (!r0) { r0 = stage.getBoundingClientRect(); o0 = stage.getBoundingClientRect(); }
         const g = ease(Math.min(1, z / .35));
+        // the stage is transformed, so 'fixed' is measured from the stage, not the window: subtract its corner
         Object.assign(canvas.style, {
           position: 'fixed', zIndex: 5,
-          left: lerp1(r0.left, 0, g) + 'px', top: lerp1(r0.top, 0, g) + 'px',
+          left: (lerp1(r0.left, 0, g) - o0.left) + 'px', top: (lerp1(r0.top, 0, g) - o0.top) + 'px',
           width: lerp1(r0.width, innerWidth, g) + 'px', height: lerp1(r0.height, innerHeight, g) + 'px',
           opacity: String(lerp1(.62, 1, g))
         });
@@ -154,12 +163,14 @@
         r0 = null; canvas.removeAttribute('style');
       }
       fade.forEach(el => { el.style.opacity = String(Math.max(0, 1 - z * 4)); });
-      // camera travels in a straight line along its own line of sight, into the cube: no tilt, no change of angle
-      const k = .985 * t;
+      // camera comes down to eye level and moves straight in, level with the floor, towards the text wall,
+      // aiming at the clear glass between its two panels, so the last frame is open glass, then Works slides in
+      const tx = (.615 - .5) * (S - P * .6), ty = .025 + H * .47, tz = S / 2;
+      const lv = ease(Math.min(1, t / .55));             // levelling out happens in the first half
       camera.up.set(0, 1, 0);
-      camera.position.set(0, 1.45 + (.38 - 1.45) * k, baseZ * (1 - k));
-      camera.lookAt(0, .38, 0);
-      camera.fov = lerp1(30, 58, t * t); camera.updateProjectionMatrix();
+      camera.position.set(lerp1(0, tx, t), lerp1(1.45, ty, lv), lerp1(baseZ, tz - .02, t));
+      camera.lookAt(lerp1(0, tx, lv), lerp1(.38, ty, lv), lerp1(0, tz - 3, lv));
+      camera.fov = lerp1(30, 50, t * t); camera.updateProjectionMatrix();
     };
 
     let lastT0 = performance.now();
@@ -170,9 +181,12 @@
       const idle = still ? 0 : .0022 * drift;
       vel += (idle - vel) * .025;          // ease back to a slow drift in the last direction
       cube.rotation.y += vel;
-      if (flyStart) { const p = Math.min(1, (now0 - flyStart) / FLY); z = Math.pow(p, 1.8); vel += ((drift >= 0 ? 1 : -1) * .07 * p - vel) * .2; }   // accelerating dive; the cube whips round as we go in
+      if (flyStart) {   // the cube settles square-on to a text wall while the camera levels out and moves in
+        const p = Math.min(1, (now0 - flyStart) / FLY); z = p;
+        const r = 1 - Math.pow(1 - Math.min(1, p / .6), 3);
+        cube.rotation.y = rotStart + (rotTarget - rotStart) * r; vel = 0; }
       flyApply();
-      if (flyStart && z > .68 && !leaving) { leaving = true; window.goPage && window.goPage('works', 'slide'); }
+      if (flyStart && z > .86 && !leaving) { leaving = true; window.goPage && window.goPage('works', 'slide'); }
       renderer.render(scene, camera);
     };
     tick();

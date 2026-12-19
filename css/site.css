@@ -82,7 +82,7 @@ h1 { font-size: clamp(48px, 6.6vw, 110px); letter-spacing: -.01em; white-space: 
 h2 { font-size: clamp(44px, 6vw, 72px); margin-bottom: 32px; }
 h3 { font-size: 32px; }
 .zh { font-family: "Noto Serif SC", serif; font-size: .8em; color: var(--red); }
-.lede { font: 300 clamp(20px, 2.1vw, 26px)/1.45 var(--serif); max-width: 34ch; margin: 24px 0; }
+.lede { font: 400 clamp(20px, 2.1vw, 26px)/1.45 var(--serif); max-width: 34ch; margin: 24px 0; }
 .small { font-size: 13px; color: var(--soft); letter-spacing: .02em; }
 .note { font-size: 13px; color: var(--soft); margin-top: 48px; }
 
@@ -93,10 +93,10 @@ h3 { font-size: 32px; }
   max-width: 1400px; margin: 0 auto; padding: 80px 32px 120px 12vw; row-gap: 8px;
 }
 .intro { grid-area: intro; position: relative; z-index: 2; max-width: 34rem; }
-.practice { grid-area: practice; max-width: 68ch; color: var(--soft); font-size: 15px; position: relative; z-index: 2; }
+.practice { grid-area: practice; max-width: 68ch; color: var(--ink); font-size: 15px; position: relative; z-index: 2; }
 .practice p { margin: 0 0 .8em; }
 /* the cube is larger and softer, and reaches in under the text, as on the old site */
-.stage { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-42%, -50%); width: min(1100px, 92vw); height: min(100vh, 980px); }
+.stage { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-42%, -50%); width: min(920px, 78vw); height: min(84vh, 820px); }
 #cube { width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: .62; }
 .hint { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--soft); margin: 0; transition: opacity 1s; }
 .stage.used .hint { opacity: 0; }
@@ -216,3 +216,8 @@ body.at-home .front a, body.at-home .front button { cursor: pointer; }
 }
 body.at-home .brand { opacity: 0; pointer-events: none; }
 .brand { transition: opacity .6s; }
+
+/* home text sits over the cube: full ink, with a soft paper halo so it stays legible over the drawings */
+.home .intro, .home .practice { color: var(--ink); text-shadow: 0 0 6px rgba(240,234,224,.95), 0 0 2px rgba(240,234,224,.95); }
+.home .intro .small { color: var(--ink); opacity: .8; }
+.practice { font-weight: 450; }

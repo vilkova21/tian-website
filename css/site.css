@@ -26,13 +26,11 @@ img { display: block; max-width: 100%; }
 }
 .loader.gone { transform: perspective(2000px) rotateY(-100deg); opacity: 0; pointer-events: none; }
 .hello {
-  display: flex; align-items: center; gap: .5em;
-  padding: .55em 1.3em; border-radius: 999px;
-  background: rgba(247,243,236,.72); backdrop-filter: blur(8px);
-  font: 300 clamp(28px, 5vw, 46px)/1 var(--serif); color: var(--ink);
-  box-shadow: 0 10px 40px rgba(60,40,20,.12);
+  /* minimal: no pill, just the mark and the word, small and quiet */
+  display: flex; align-items: center; gap: .45em;
+  font: 300 clamp(24px, 3vw, 34px)/1 var(--serif); letter-spacing: .02em; color: var(--ink);
 }
-.hello .dot { height: 1.1em; width: auto; }
+.hello .dot { height: 1em; width: auto; opacity: .9; }
 #word { display: inline-block; min-width: 4ch; transition: opacity .18s, transform .18s, filter .18s; }
 #word.out { opacity: 0; transform: translateY(-6px); filter: blur(4px); }
 

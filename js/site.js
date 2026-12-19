@@ -17,9 +17,9 @@
   ];
   // Ceramics: three views of the glazed dish, cut out of Violetta's videos (IMG_1780, 1781, 1782), 19 Dec 2026
   const ceramics = [
-    ['cut-dish-top.jpg', 'Dish', 'Glazed stoneware · from above'],
-    ['cut-dish-34.jpg', 'Dish', 'Glazed stoneware · three-quarter view'],
-    ['cut-dish-side.jpg', 'Dish', 'Glazed stoneware · side view, on its feet'],
+    ['cut-dish2-top.jpg', 'Dish', 'Glazed stoneware · from above'],
+    ['cut-dish2-34.jpg', 'Dish', 'Glazed stoneware · three-quarter view'],
+    ['cut-dish2-side.jpg', 'Dish', 'Glazed stoneware · side view, on its feet'],
   ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],

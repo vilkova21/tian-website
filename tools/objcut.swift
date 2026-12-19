@@ -55,6 +55,60 @@ do {
   x0 = mw; x1 = 0; y0 = mh; y1 = 0
   for i in 0..<(mw * mh) { if !keep[i] { alpha[i] = 0 } else if alpha[i] > 30 { let x = i % mw, y = i / mw; x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y) } }
 }
+// optional: eat the cast shadow on the white plinth - cool, unsaturated pixels reached from outside the piece
+if CommandLine.arguments.count > 8 && CommandLine.arguments[8] == "shadow" {
+  let W = mw, H = mh; print("mask", mw, mh, "img", img.width, img.height)
+  let cs0 = CGColorSpace(name: CGColorSpace.sRGB)!
+  let rc = CGContext(data: nil, width: W, height: H, bitsPerComponent: 8, bytesPerRow: W * 4, space: cs0, bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
+  rc.draw(img, in: CGRect(x: 0, y: 0, width: W, height: H))
+  let pp = rc.data!.assumingMemoryBound(to: UInt8.self)   // row 0 = top
+  func shadowLike(_ i: Int) -> Bool {
+    let r = Int(pp[i*4]), g = Int(pp[i*4+1]), b = Int(pp[i*4+2])
+    let mx = max(r, g, b), mn = min(r, g, b); let lum = (r * 3 + g * 6 + b) / 10
+    return lum > 95 && mx - mn < 26 && b >= r - 6
+  }
+  var seen = [Bool](repeating: false, count: W * H)
+  var st: [Int] = []
+  for i in 0..<(W * H) where alpha[i] < 60 {
+    let x = i % W, y = i / W
+    for (dx, dy) in [(1,0),(-1,0),(0,1),(0,-1)] { let xx = x + dx, yy = y + dy
+      if xx >= 0 && yy >= 0 && xx < W && yy < H { let j = yy * W + xx; if alpha[j] >= 60 && !seen[j] && shadowLike(j) { seen[j] = true; st.append(j) } } }
+  }
+  var eaten = 0
+  while let i = st.popLast() { alpha[i] = 0; eaten += 1; let x = i % W, y = i / W
+    for (dx, dy) in [(1,0),(-1,0),(0,1),(0,-1)] { let xx = x + dx, yy = y + dy
+      if xx >= 0 && yy >= 0 && xx < W && yy < H { let j = yy * W + xx; if alpha[j] >= 60 && !seen[j] && shadowLike(j) { seen[j] = true; st.append(j) } } } }
+  print("shadow eaten", eaten)
+}
+// optional bottom trim: "trim:<px>:<fx0>:<fx1>" lifts the bottom edge by px between those fractions of the width
+for arg in CommandLine.arguments where arg.hasPrefix("trim:") {
+  let f = arg.split(separator: ":"); let d = Int(f[1])!, a0 = Double(f[2])!, a1 = Double(f[3])!
+  let xa = x0 + Int(Double(x1 - x0) * a0), xb = x0 + Int(Double(x1 - x0) * a1)
+  for x in xa...xb {
+    var y = y1; while y > y0 && alpha[y * mw + x] < 128 { y -= 1 }   // lowest solid pixel in this column
+    // taper the lift at both ends of the range so the new edge joins smoothly
+    let t = Double(x - xa) / Double(max(1, xb - xa)); let w = sin(t * Double.pi)
+    let lift = Int(Double(d) * min(1, w * 1.6))
+    for yy in max(y0, y - lift)...y { alpha[yy * mw + x] = 0 }
+  }
+}
+// crisp edge: erode a little (drops the halo of plinth/wall), smooth the stair-steps, then a hard threshold
+do {
+  let erode = Double(CommandLine.arguments.count > 6 ? CommandLine.arguments[6] : "4")!
+  let gray = CGColorSpaceCreateDeviceGray()
+  let prov = CGDataProvider(data: Data(alpha) as CFData)!
+  let gimg = CGImage(width: mw, height: mh, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: mw, space: gray, bitmapInfo: CGBitmapInfo(rawValue: 0), provider: prov, decode: nil, shouldInterpolate: false, intent: .defaultIntent)!
+  var ci = CIImage(cgImage: gimg)
+  let ext = ci.extent
+  ci = ci.clampedToExtent().applyingFilter("CIMorphologyMinimum", parameters: ["inputRadius": erode])
+  ci = ci.applyingFilter("CIGaussianBlur", parameters: ["inputRadius": Double(CommandLine.arguments.count > 7 ? CommandLine.arguments[7] : "10")!]).cropped(to: ext)
+  let ctxCI = CIContext(options: [.workingColorSpace: NSNull()])
+  var out = [UInt8](repeating: 0, count: mw * mh)
+  ctxCI.render(ci, toBitmap: &out, rowBytes: mw, bounds: ext, format: .L8, colorSpace: nil)
+  for i in 0..<(mw * mh) { let v = (Double(out[i]) - 115) / 25; alpha[i] = UInt8(max(0, min(1, v)) * 255) }
+  x0 = mw; x1 = 0; y0 = mh; y1 = 0
+  for i in 0..<(mw * mh) where alpha[i] > 30 { let x = i % mw, y = i / mw; x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y) }
+}
 let pad = 6
 x0 = max(0, x0 - pad); y0 = max(0, y0 - pad); x1 = min(mw - 1, x1 + pad); y1 = min(mh - 1, y1 + pad)
 let cw = x1 - x0 + 1, ch = y1 - y0 + 1

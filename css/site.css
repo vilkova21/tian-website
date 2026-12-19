@@ -221,3 +221,7 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 .home .intro, .home .practice { color: var(--ink); text-shadow: 0 0 6px rgba(240,234,224,.95), 0 0 2px rgba(240,234,224,.95); }
 .home .intro .small { color: var(--ink); opacity: .8; }
 .practice { font-weight: 450; }
+
+/* second part (studio + statement) sits well below the bio */
+.home .practice { margin-top: clamp(56px, 12vh, 140px); }
+.home .practice .studio-line { color: var(--ink); opacity: .8; margin-bottom: 1.2em; }

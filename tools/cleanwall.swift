@@ -65,6 +65,16 @@ for y in 0..<H { for x in 0..<W where erase[y*W+x] {
       if xx < 0 || yy < 0 || xx >= W || yy >= H { break }
       if !erase[yy*W+xx] { vs[k] = al(xx, yy); break } } }
   out[y*W+x] = min(vs[0], vs[1]) } }
-for i in 0..<(W*H) where erase[i] { setA(i % W, i / W, 0) }   // plain glass shows through; filling from the sides smeared
+// clone-fill: each erased pixel copies the ink one band-width further along the band's normal,
+// so the writing on either side carries on through the gap instead of leaving a clear stripe
+var src = [Int](repeating: 0, count: W*H); for i in 0..<(W*H) { src[i] = Int(p[i*4+3]) }
+for y in 0..<H { for x in 0..<W where erase[y*W+x] {
+  let (nx, ny) = normals[nrm[y*W+x]]
+  var v = 0, found = false
+  for off in [15.0, -15.0, 22.0, -22.0, 30.0, -30.0] {
+    let xx = Int((Double(x) + nx*off).rounded()), yy = Int((Double(y) + ny*off).rounded())
+    if xx >= 0 && yy >= 0 && xx < W && yy < H && !erase[yy*W+xx] { v = src[yy*W+xx]; found = true; break } }
+  out[y*W+x] = found ? v : 0 } }
+for i in 0..<(W*H) where erase[i] { setA(i % W, i / W, out[i]) }
 let d = CGImageDestinationCreateWithURL(URL(fileURLWithPath: a[2]) as CFURL, UTType.png.identifier as CFString, 1, nil)!
 CGImageDestinationAddImage(d, c.makeImage()!, nil); CGImageDestinationFinalize(d)

@@ -70,7 +70,7 @@
         const t = new THREE.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
         res(t);
       };
-      im.src = `assets/cube/${name}.jpg`;
+      im.src = `assets/cube/${name}.jpg?v=2`;
     });
 
     walls.forEach(wl => {

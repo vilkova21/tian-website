@@ -237,3 +237,7 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 
 /* paintings come in A/B pairs: a little extra air between one pair and the next */
 #paintingsStrip figure:nth-child(2n+3) { margin-left: 5vw; }
+
+/* Works: the studio statement above the two rooms */
+.works-intro { max-width: 68ch; margin: 8px 0 56px; font-weight: 300; color: var(--ink); }
+.works-intro p { margin: 0 0 1em; }

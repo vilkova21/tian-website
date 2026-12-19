@@ -27,7 +27,6 @@
     ['tile-workshop.jpg', 'Terracotta tiles in the workshop'],
     ['icon-painting.jpg', 'Icon painting study'],
     ['installation.jpg', 'Exhibition view'],
-    ['exhibition.jpg', 'Tian Yuan with her work'],
   ];
   const cv = [
     ['2023', "Prince's Foundation Invitational Exhibition", 'Saatchi Gallery, London'],

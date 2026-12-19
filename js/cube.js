@@ -111,7 +111,7 @@
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h;
-      baseZ = stage.clientWidth / stage.clientHeight < .9 ? 5.2 : 4.3;
+      baseZ = stage.clientWidth / stage.clientHeight < .9 ? 4.6 : 3.7;
       camera.updateProjectionMatrix();
       if (typeof flyApply === "function") { flyApply(); renderer.render(scene, camera); } // repaint at once so a resize never flashes blank
     };
@@ -146,7 +146,8 @@
         Object.assign(canvas.style, {
           position: 'fixed', zIndex: 5,
           left: lerp1(r0.left, 0, g) + 'px', top: lerp1(r0.top, 0, g) + 'px',
-          width: lerp1(r0.width, innerWidth, g) + 'px', height: lerp1(r0.height, innerHeight, g) + 'px'
+          width: lerp1(r0.width, innerWidth, g) + 'px', height: lerp1(r0.height, innerHeight, g) + 'px',
+          opacity: String(lerp1(.62, 1, g))
         });
       } else {
         r0 = null; canvas.removeAttribute('style');

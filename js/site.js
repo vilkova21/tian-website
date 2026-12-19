@@ -15,6 +15,12 @@
     ['cut-ty8.jpg', "A 30' Catena, N.9, A", 'Khadi paper from India, self-handmade mineral water colours · 44 × 33 cm · Private collection'],
     ['cut-ty7.jpg', "A 30' Catena, N.9, B", 'Khadi paper from India, self-handmade mineral water colours · 44 × 33 cm · Private collection'],
   ];
+  // Ceramics: three views of the glazed dish, cut out of Violetta's videos (IMG_1780, 1781, 1782), 19 Dec 2026
+  const ceramics = [
+    ['cut-dish-top.jpg', 'Dish', 'Glazed stoneware · from above'],
+    ['cut-dish-34.jpg', 'Dish', 'Glazed stoneware · three-quarter view'],
+    ['cut-dish-side.jpg', 'Dish', 'Glazed stoneware · side view, on its feet'],
+  ];
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],
     ['drawing-garden.jpg', 'Drawing from life, Dumfries House'],
@@ -36,6 +42,7 @@
   const maskOf = f => /^cut-/.test(f) ? f.replace(/\.jpg$/, '-mask.png') : '';
   const fig = ([f, t, m], dir) =>
     `<figure data-src="${dir + esc(f)}"${maskOf(f) ? ` data-mask="${dir + esc(maskOf(f))}"` : ''} data-cap="${esc(t)}${m ? ' · ' + esc(m) : ''}"><img loading="lazy" src="${dir + esc(f)}" alt="${esc(t)}"${maskOf(f) ? ` class="cut" style="-webkit-mask-image:url('${dir + esc(maskOf(f))}');mask-image:url('${dir + esc(maskOf(f))}')"` : ''}><figcaption><b>${esc(t)}</b>${m ? '<br>' + esc(m) : ''}</figcaption></figure>`;
+  if ($('#ceramicsStrip')) $('#ceramicsStrip').innerHTML = ceramics.map(w => fig(w, W)).join('');
   if ($('#paintingsStrip')) $('#paintingsStrip').innerHTML = paintings.map(w => fig(w, W)).join('');
   $('#process').innerHTML = process.map(([f, c]) => fig([f, c], S)).join('');
   $('#cv').innerHTML = cv.map(([y, t, p]) => `<li><span>${y}</span><div>${esc(t)}<em>${esc(p)}</em></div></li>`).join('');

@@ -241,3 +241,8 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 /* Works: the studio statement above the two rooms */
 .works-intro { max-width: 68ch; margin: 8px 0 56px; font-weight: 300; color: var(--ink); }
 .works-intro p { margin: 0 0 1em; }
+
+/* Ceramics: the dish views sit on a common baseline; the flat side view is shown by width */
+#ceramicsStrip { align-items: flex-end; }
+#ceramicsStrip img { height: min(40vh, 360px); }
+#ceramicsStrip figure:last-child img { height: auto; width: min(52vw, 620px); }

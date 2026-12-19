@@ -1,5 +1,5 @@
 {
-  /* 三点浮生 · A Fleeting Life on Three Points, in motion.
+  /* 三点浮生 · 3, Between Being and Becoming, in motion.
      34 frames from Violetta's video IMG_1782: the camera tilts down from a
      three-quarter view to eye level, so the dish settles onto its three feet.
      Each frame is cut out (colour on the left, mask on the right of the file),

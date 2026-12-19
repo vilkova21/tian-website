@@ -233,4 +233,4 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 @media (max-width: 900px) { .lb { display: none; } }
 
 /* the hint sits just above the cube, centred on it (below, it clashed with the menu) */
-@media (min-width: 901px) { .home .hint { bottom: auto; top: 13%; } }
+@media (min-width: 901px) { .home .hint { bottom: auto; top: 8%; } }

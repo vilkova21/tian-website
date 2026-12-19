@@ -231,3 +231,6 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 
 /* hand-set line breaks in the statement (desktop only; phones wrap normally) */
 @media (max-width: 900px) { .lb { display: none; } }
+
+/* the hint sits just above the cube, centred on it (below, it clashed with the menu) */
+@media (min-width: 901px) { .home .hint { bottom: auto; top: 13%; } }

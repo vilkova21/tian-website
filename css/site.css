@@ -117,7 +117,7 @@ h2.after-eyebrow { margin-top: 0; }
 .crumb { display: inline-block; font-size: 13px; color: var(--soft); text-decoration: none; margin-bottom: 18px; }
 .crumb:hover { color: var(--ink); }
 .series { margin-bottom: 72px; }
-.series-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 24px; align-items: baseline; margin-bottom: 24px; }
+.series-head { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 24px; align-items: baseline; margin-bottom: 56px; }
 .series-head p { margin: 0; max-width: 60ch; color: var(--soft); }
 .strip {
   display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory;

@@ -50,36 +50,29 @@
     const glassMat = new THREE.MeshStandardMaterial({ color: 0xd8ebe4, transparent: true, opacity: .1, roughness: .05, side: THREE.DoubleSide, depthWrite: false });
     const edgeMat = new THREE.LineBasicMaterial({ color: 0x8fb3a6, transparent: true, opacity: .75 });
 
-    // wall corners in the 1800×1200 photos: top-left, top-right, bottom-right, bottom-left
+    // Each wall's drawing, flattened from Tian's photographs and cleaned of what showed through the
+    // glass (the other panes' edges and the far walls' panels), stored as grey ink: white = clear glass.
     const walls = [
-      { img: 'cube-31', q: [[625, 413], [1182, 413], [1182, 987], [625, 987]], pos: [0, 0, 1], rot: 0 },
-      { img: 'cube-32', q: [[955, 420], [1245, 282], [1245, 832], [955, 935]], pos: [1, 0, 0], rot: Math.PI / 2 },
-      { img: 'cube-33', q: [[960, 402], [1255, 287], [1255, 830], [960, 946]], pos: [0, 0, -1], rot: Math.PI },
-      { img: 'cube-32', q: [[510, 300], [910, 420], [915, 935], [515, 845]], pos: [-1, 0, 0], rot: -Math.PI / 2 },
+      { img: 'wall-front', pos: [0, 0, 1], rot: 0 },
+      { img: 'wall-right', pos: [1, 0, 0], rot: Math.PI / 2 },
+      { img: 'wall-back', pos: [0, 0, -1], rot: Math.PI },
+      { img: 'wall-left', pos: [-1, 0, 0], rot: -Math.PI / 2 },
     ];
 
-    const inked = {};
-    const loadInk = name => inked[name] || (inked[name] = new Promise(res => {
+    const loadInk = name => new Promise(res => {
       const im = new Image();
       im.onload = () => {
         const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
         const x = c.getContext('2d'); x.drawImage(im, 0, 0);
         const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-        for (let i = 0; i < p.length; i += 4) {
-          const r = p[i], gg = p[i + 1], b = p[i + 2];
-          const lum = .3 * r + .59 * gg + .11 * b, sat = Math.max(r, gg, b) - Math.min(r, gg, b);
-          let a = Math.min(1, Math.max(0, (205 - lum) / 120));
-          if (sat > 38) a = 0; // drop the oak posts seen through the glass
-          p[i] = p[i + 1] = p[i + 2] = 28; p[i + 3] = a * 255;
-        }
+        for (let i = 0; i < p.length; i += 4) { const a = 255 - p[i]; p[i] = p[i + 1] = p[i + 2] = 28; p[i + 3] = a; }
         x.putImageData(d, 0, 0);
         const t = new THREE.CanvasTexture(c); t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-        res({ t, w: c.width, h: c.height });
+        res(t);
       };
       im.src = `assets/cube/${name}.jpg`;
-    }));
+    });
 
-    const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     walls.forEach(wl => {
       const w = S - P * .6, h = H - .02;
       const holder = new THREE.Group();
@@ -89,16 +82,9 @@
       const pane = new THREE.Mesh(new THREE.PlaneGeometry(S, H), glassMat); holder.add(pane);
       const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(S, H)), edgeMat); holder.add(edges);
 
-      loadInk(wl.img).then(({ t, w: iw, h: ih }) => {
-        const geo = new THREE.PlaneGeometry(w, h, 12, 12), uv = geo.attributes.uv;
-        const [TL, TR, BR, BL] = wl.q;
-        for (let i = 0; i < uv.count; i++) {
-          const s = uv.getX(i), v = 1 - uv.getY(i);
-          const P2 = lerp(lerp(TL, TR, s), lerp(BL, BR, s), v);
-          uv.setXY(i, P2[0] / iw, 1 - P2[1] / ih);
-        }
+      loadInk(wl.img).then(t => {
         const mat = new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: .92 });
-        const ink = new THREE.Mesh(geo, mat); ink.position.z = .002; holder.add(ink);
+        const ink = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); ink.position.z = .002; holder.add(ink);
       });
     });
     cube.rotation.y = -.55;

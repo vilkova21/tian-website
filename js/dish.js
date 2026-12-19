@@ -1,6 +1,6 @@
 {
   /* 三点浮生 · A Fleeting Life on Three Points, in motion.
-     38 frames from Violetta's video IMG_1782: the camera tilts down from a
+     34 frames from Violetta's video IMG_1782: the camera tilts down from a
      three-quarter view to eye level, so the dish settles onto its three feet.
      Each frame is cut out (colour on the left, mask on the right of the file),
      fitted to the same width and centred. It plays slowly back and forth;
@@ -9,7 +9,7 @@
   const stage = document.getElementById('dishStage');
   const page = document.getElementById('ceramics');
   if (canvas) {
-    const N = 38, frames = new Array(N);
+    const N = 34, frames = new Array(N);
     let started = false;
     const name = k => `assets/dish/d${String(k).padStart(3, '0')}.jpg`;
     const build = im => {

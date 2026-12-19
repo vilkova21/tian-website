@@ -223,7 +223,7 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 /* home text sits over the cube: full ink, with a soft paper halo so it stays legible over the drawings */
 .home .intro, .home .practice { color: var(--ink); text-shadow: 0 0 6px rgba(240,234,224,.95), 0 0 2px rgba(240,234,224,.95); }
 .home .intro .small { color: var(--ink); opacity: .8; }
-.practice { font-weight: 450; }
+.practice { font-weight: 300; }
 
 /* second part (studio + statement) sits well below the bio */
 .home .practice { margin-top: clamp(40px, 7vh, 95px); }

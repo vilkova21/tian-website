@@ -19,7 +19,7 @@
   const ceramics = [
     ['cut-dish2-top.jpg', '3, Between Being and Becoming', 'Glazed ceramic, 2026 · from above'],
     ['cut-dish2-34.jpg', '3, Between Being and Becoming', 'Glazed ceramic, 2026 · three-quarter view'],
-    ['cut-dish4-low.jpg', '3, Between Being and Becoming', 'Glazed ceramic, 2026 · low view, on its three feet'],
+    ['cut-trio.jpg', '3, Between Being and Becoming', 'Glazed ceramic, 2026 · with three clay balls'],  // IMG_7167, 21 Dec 2026
   ];
   // A 30' Catena, N.14 (terracotta) from Tian's table and "A 30' Catena,N.14.jpg", turned to lie landscape as Violetta sent it
   const tiles = [['cut-catena14.jpg', "A 30' Catena, N.14", 'Terracotta · 40 tiles, each 10.3 × 10.3 cm']];

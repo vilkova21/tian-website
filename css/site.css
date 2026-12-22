@@ -226,7 +226,7 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 .practice { font-weight: 300; }
 
 /* second part (studio + statement) sits well below the bio */
-.home .practice { margin-top: calc(clamp(40px, 7vh, 95px) * .8 - 1.6px); } /* gap to the intro 20% smaller (Violetta, 22 Dec) */
+.home .practice { margin-top: calc(clamp(40px, 7vh, 95px) * .72 - 2.24px); } /* gap to the intro 20% then 10% smaller (Violetta, 22 Dec) */
 .home .practice .studio-line { color: var(--ink); opacity: .8; margin-bottom: 1.2em; }
 
 /* hand-set line breaks in the statement (desktop only; phones wrap normally) */

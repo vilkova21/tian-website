@@ -263,3 +263,6 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 .dish-video { margin: 48px 0 0; max-width: 720px; }
 .dish-video video { display: block; width: 100%; height: auto; border-radius: 2px; }
 .dish-video figcaption { max-width: none; }
+
+/* the three clay balls 30% smaller (22 Dec) */
+#ceramicsStrip figure:last-child img[src$="cut-balls.jpg"] { height: auto; width: calc(min(52vw, 620px) * .7); }

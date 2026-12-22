@@ -273,3 +273,7 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 .series-intro h3 { font-style: italic; }
 .series-text p { margin: 0 0 .9em; max-width: 60ch; color: var(--soft); }
 .series-text p:last-child { margin-bottom: 0; }
+/* the intro reads as an introduction: title, then the text below it (22 Dec) */
+.series-intro .series-head { display: block; }
+.series-intro .series-head h3 { margin: 0 0 18px; }
+.series-intro .series-head p { max-width: 68ch; font-size: 1.08em; line-height: 1.65; color: var(--ink, inherit); }

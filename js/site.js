@@ -26,7 +26,7 @@
   const process = [
     ['tile-painting.jpg', 'Painting glazed tiles'],
     ['drawing-garden.jpg', 'Drawing from life, Dumfries House'],
-    ['tile-workshop.jpg', 'Terracotta tiles in the workshop'],
+    // tile-workshop.jpg moved to About, under Selected exhibitions (Violetta, 22 Dec)
     ['icon-painting.jpg', 'Icon painting study'],
     ['installation.jpg', 'Exhibition view'],
   ];

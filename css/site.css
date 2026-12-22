@@ -277,3 +277,8 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 .series-intro .series-head { display: block; }
 .series-intro .series-head h3 { margin: 0 0 18px; }
 .series-intro .series-head p { max-width: 68ch; font-size: 1.08em; line-height: 1.65; color: var(--ink, inherit); }
+
+/* exhibition photo under the exhibitions list on About (moved from Studio, 22 Dec) */
+.cv-photo { margin: 32px 0 0; }
+.cv-photo img { display: block; width: 100%; height: auto; }
+.cv-photo figcaption { margin-top: 10px; font-size: 14px; color: var(--soft); }

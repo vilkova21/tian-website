@@ -266,3 +266,10 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 
 /* the three clay balls 30% smaller (22 Dec) */
 #ceramicsStrip figure:last-child img[src$="cut-balls.jpg"] { height: auto; width: calc(min(52vw, 620px) * .7); }
+
+/* Unstable Equilibrium: the intro above the peak and the dish, and the dish's two-paragraph text (22 Dec) */
+.series-intro { margin-bottom: 56px; }
+.series-intro .series-head { margin-bottom: 0; }
+.series-intro h3 { font-style: italic; }
+.series-text p { margin: 0 0 .9em; max-width: 60ch; color: var(--soft); }
+.series-text p:last-child { margin-bottom: 0; }

@@ -11,6 +11,10 @@ c.draw(im, in: CGRect(x: 0, y: 0, width: FW, height: H))
 let p = c.data!.assumingMemoryBound(to: UInt8.self)
 func m(_ x: Int, _ y: Int) -> Int { Int(p[(y*FW + W + x)*4]) }
 func setm(_ x: Int, _ y: Int, _ v: UInt8) { let i = (y*FW + W + x)*4; p[i] = v; p[i+1] = v; p[i+2] = v }
+func lum(_ x: Int, _ y: Int) -> Int { let i = (y*FW + x)*4; return (Int(p[i])*3 + Int(p[i+1])*6 + Int(p[i+2]))/10 }
+if let sp = ProcessInfo.processInfo.environment["STRIP"] { let v = sp.split(separator: ",").map { Int($0)! }  // x0,x1,maxpx
+  for x in v[0]...v[1] { var y = H - 1; while y > 0 && m(x, y) < 40 { setm(x, y, 0); y -= 1 }; var k = 0
+    while k < v[2] && y > 0 && m(x, y) >= 40 && ((lum(x, y) < 100 && Int(p[(y*FW + x)*4]) > Int(p[(y*FW + x)*4 + 2]) + 12) || m(x, y) < 220) { setm(x, y, 0); y -= 1; k += 1 } } }
 var cov = [Int](repeating: 0, count: H)
 for y in 0..<H { var n = 0; for x in 0..<W where m(x,y) > 128 { n += 1 }; cov[y] = n }
 let ymax = cov.indices.max(by: { cov[$0] < cov[$1] })!
@@ -53,12 +57,12 @@ if yt >= 0 {
     var rowAvg = [[Double]?](repeating: nil, count: H)
     for yy in yj..<H { var acc = [0.0, 0.0, 0.0], n = 0.0
       for x in xa...xb where oldm[yy * (xb - xa + 1) + x - xa] >= 200 { for ch in 0..<3 { acc[ch] += Double(p[(yy*FW + x)*4 + ch]) }; n += 1 }
-      if n > 3 { rowAvg[yy] = acc.map { $0 / n }; for ch in 0..<3 { tot[ch] += acc[ch] }; tn += n } }
+      if n > 3 { let av = acc.map { $0 / n }; if av[0] * 0.3 + av[1] * 0.6 + av[2] * 0.1 < 95 { rowAvg[yy] = av; for ch in 0..<3 { tot[ch] += acc[ch] }; tn += n } } }
     let g = tn > 0 ? tot.map { $0 / tn } : [80, 60, 45]
     var last = g
     for yy in yj..<H { if let ra = rowAvg[yy] { last = ra }
       for x in xa...xb { let i = yy * (xb - xa + 1) + x - xa
-        if oldm[i] < 160 && m(x, yy) > 0 { for ch in 0..<3 { p[(yy*FW + x)*4 + ch] = UInt8(last[ch]) } } } }
+        if m(x, yy) > 0 && (oldm[i] < 160 || ProcessInfo.processInfo.environment["FLAT"] != nil) { for ch in 0..<3 { p[(yy*FW + x)*4 + ch] = UInt8(last[ch]) } } } }
     log.append("foot cx\(Int(cx)) r\(Int(r)) vis\(Int(vis)) yj\(yj)\(tag)")
   }
 }

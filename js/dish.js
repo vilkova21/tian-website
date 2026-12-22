@@ -11,7 +11,7 @@
   if (canvas) {
     const N = 34, frames = new Array(N);
     let started = false;
-    const name = k => `assets/dish/d${String(k).padStart(3, '0')}.jpg?v=2`;  // v2: feet redrawn as round balls (22 Dec)
+    const name = k => `assets/dish/d${String(k).padStart(3, '0')}.jpg?v=3`;  // v3: round feet, no table strip under the dish (22 Dec)
     const build = im => {
       const w = im.width / 2, h = im.height;
       const o = document.createElement('canvas'); o.width = w; o.height = h;

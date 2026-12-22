@@ -11,7 +11,7 @@
   if (canvas) {
     const N = 34, frames = new Array(N);
     let started = false;
-    const name = k => `assets/dish/d${String(k).padStart(3, '0')}.jpg?v=3`;  // v3: round feet, no table strip under the dish (22 Dec)
+    const name = k => `assets/dish/d${String(k).padStart(3, '0')}.jpg?v=4`;  // v4: feet redrawn as fixed matte clay balls, same size in every frame (22 Dec)
     const build = im => {
       const w = im.width / 2, h = im.height;
       const o = document.createElement('canvas'); o.width = w; o.height = h;
@@ -53,7 +53,7 @@
     // pos 0..1 runs from the raised view to eye level. It swings slowly back and forth on its own,
     // follows the cursor's left-right position over the piece, then picks the swing up from there.
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const SWING = 9;   // seconds for one full swing there and back
+    const SWING = 16;  // seconds for one full swing there and back (slower and calmer, 22 Dec)
     let pos = still ? .5 : 0, target = null, lastMove = 0, clock = 0;
     addEventListener('pointermove', e => {
       const r = stage.getBoundingClientRect();
@@ -90,7 +90,7 @@
         if (!still) clock += dt;
         goal = still ? pos : .5 - .5 * Math.cos(clock * Math.PI * 2 / SWING);
       }
-      pos += (goal - pos) * Math.min(1, dt * 6);
+      pos += (goal - pos) * Math.min(1, dt * 2.5);
       draw();
     };
     tick();

@@ -285,3 +285,4 @@ body.at-home .brand { opacity: 0; pointer-events: none; }
 
 /* Studio: second line under the lede (22 Dec) */
 .studio-note { max-width: 62ch; margin: -8px 0 48px; color: var(--soft); font-size: 1.05em; line-height: 1.65; }
+.studio-note + .studio-note { margin-top: -36px; }
